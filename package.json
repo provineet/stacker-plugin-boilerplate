@@ -1,0 +1,23 @@
+{
+  "name": "stacker-wordpress-plugin-boilerplate",
+  "version": "1.0.0",
+  "description": "A modern WordPress plugin development boilerplate for your next awesome project.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "WordPress",
+    "Plugin",
+    "Boiletplate",
+    "Stacker",
+    "WordPress",
+    "Plugin",
+    "Plugin",
+    "Boilerplate",
+    "Plugin",
+    "development"
+  ],
+  "author": "Vineet Verma",
+  "license": "GPL-2.0-only"
+}
