@@ -15,11 +15,11 @@
  * License:           GPL v2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  *
- * @package          Stacker
+ * @package           Stacker
  *
- * @author    Vineet Verma
- * @copyright 2023 Vineet Verma | BlogOhBlog.com
- * @license   GPL-2.0-or-later
+ * @author            Vineet Verma
+ * @copyright         2023 Vineet Verma | BlogOhBlog.com
+ * @license           GPL-2.0-or-later
  */
 
 /*

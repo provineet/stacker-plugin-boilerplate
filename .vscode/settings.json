@@ -1,7 +1,7 @@
 {
   "editor.formatOnSave": true,
   "[php]": {
-    "editor.formatOnSave": true
+    "editor.formatOnSave": false
   },
   //   "[css]": {
   //     "editor.formatOnSave": false
