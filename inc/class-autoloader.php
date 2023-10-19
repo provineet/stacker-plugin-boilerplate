@@ -2,10 +2,11 @@
 /**
  * Special Class Autoloader
  *
- * @package WordPress
- * @subpackage Bootflow
- * @since 1.1
+ * @package Stacker
+ * @since 1.0
  */
+
+namespace STACKER_PLUGIN;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -47,7 +48,7 @@ class Autoloader {
 	 */
 	public static function run( $default_path = '', $default_namespace = '' ) {
 		if ( '' === $default_path ) {
-			$default_path = BFL_PATH . '/inc/';
+			$default_path = STACKER_PATH . '/inc/';
 		}
 
 		if ( '' === $default_namespace ) {
@@ -79,7 +80,6 @@ class Autoloader {
 	private static function init_classes_map() {
 		self::$classes_map = array(
 			// Your classmap entry goes here.
-			// 'Theme_Setup' => 'inc/classes/theme-setup.php',.
 		);
 	}
 
@@ -88,24 +88,24 @@ class Autoloader {
 	 *
 	 * For a given class name, require the class file.
 	 *
-	 * @since  1.6.0
+	 * @since  1.0.0
 	 * @access private
 	 * @static
 	 *
-	 * @param string $class_name Class name.
+	 * @param string $namespaced_class_name Class name.
 	 */
-	private static function load_class( $class_name ) {
+	private static function load_class( $namespaced_class_name ) {
 
 		$classes_map = self::get_classes_map();
 
-		if ( isset( $classes_map[ $class_name ] ) ) {
-			$filename = self::$default_path . '/' . $classes_map[ $class_name ];
+		if ( isset( $classes_map[ $namespaced_class_name ] ) ) {
+			$filename = self::$default_path . '/' . $classes_map[ $namespaced_class_name ];
 		} else {
 			$filename = strtolower(
 				preg_replace(
 					array( '/([a-z])([A-Z])/', '/_/', '/\\\/' ),
 					array( '$1-$2', '-', DIRECTORY_SEPARATOR ),
-					$class_name
+					$namespaced_class_name
 				)
 			);
 
@@ -123,29 +123,29 @@ class Autoloader {
 	 *
 	 * For a given class, check if it exist and load it.
 	 *
-	 * @since  1.6.0
+	 * @since  1.0.0
 	 * @access private
 	 * @static
 	 *
-	 * @param string $class Class Name to be loaded.
+	 * @param string $class_name Class Name to be loaded.
 	 */
-	private static function autoload( $class ) {
+	private static function autoload( $class_name ) {
 
 		$len = strlen( self::$default_namespace );
 
 		// Move to the next autoloader if class doesn't belong to the default_namespace.
-		if ( 0 !== strpos( $class, self::$default_namespace . '\\' ) ) {
+		if ( 0 !== strpos( $class_name, self::$default_namespace . '\\' ) ) {
 			return;
 		}
 
 		// get the relative classname.
-		$class_name = preg_replace( '/^' . self::$default_namespace . '\\\/', '', $class );
+		$class_name = preg_replace( '/^' . self::$default_namespace . '\\\/', '', $class_name );
 
 		// get the namespaced classname.
 		$namespaced_class_name = self::$default_namespace . '\\' . $class_name;
 
-		if ( ! class_exists( $class ) ) {
-			self::load_class( $class_name );
+		if ( ! class_exists( $class_name ) ) {
+			self::load_class( $namespaced_class_name );
 		}
 	}
 }
