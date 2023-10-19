@@ -1,17 +1,19 @@
 {
   "editor.formatOnSave": true,
   "[php]": {
-    "editor.formatOnSave": false
+    "editor.formatOnSave": true
   },
   //   "[css]": {
   //     "editor.formatOnSave": false
   //   },
   "phpcbf.enable": true,
-  "phpcs.enable": false,
+  "phpcs.enable": true,
   "phpcs.executablePath": "./vendor/bin/phpcs",
   "phpcbf.executablePath": "./vendor/bin/phpcbf",
   "phpcbf.standard": "WordPress",
+  "phpcs.standard": "WordPress",
   "phpfmt.enable_auto_align": true,
+  "phpfmt.indent_with_space": false,
   "phpfmt.passes": [
     "AlignPHPCode",
     "LongArray",

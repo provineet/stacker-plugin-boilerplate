@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Stacker Plugin Boilerplate
  *
@@ -15,14 +14,14 @@
  * Text Domain:       stacker-wordpress
  * License:           GPL v2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- */ 
- /* 
+ *
  * @package          Stacker
  *
  * @author    Vineet Verma
  * @copyright 2023 Vineet Verma | BlogOhBlog.com
  * @license   GPL-2.0-or-later
  */
+
 /*
 Stacker is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -43,10 +42,9 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
  *
  * @return void
  */
-function Stacker_Boilerplate_activate()
-{
-    // Clear the permalinks after the post type has been registered.
-    flush_rewrite_rules();
+function stacker_boilerplate_activate() {
+	// Clear the permalinks after the post type has been registered.
+	flush_rewrite_rules();
 }
 
-register_activation_hook(__FILE__, 'Stacker_Boilerplate_activate');
+register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
