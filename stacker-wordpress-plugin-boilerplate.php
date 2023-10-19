@@ -37,6 +37,14 @@ You should have received a copy of the GNU General Public License
 along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
  */
 
+// our plugin constant.
+( defined( 'STACKER_DEVELOPMENT_MODE' ) ) || define( 'DEVELOPMENT_MODE', true );
+( defined( 'STACKER_NAME' ) ) || define( 'STACKER_NAME', 'Stacker Plugin Boilerplate' );
+( defined( 'STACKER_VERSION' ) ) || define( 'STACKER_VERSION', '1.0.0' );
+( defined( 'STACKER_SLUG' ) ) || define( 'STACKER_SLUG', 'stacker-plugin-boilerplate' );
+( defined( 'STACKER_PATH' ) ) || define( 'STACKER_PATH', plugin_dir_path( __FILE__ ) );
+( defined( 'STACKER_URL' ) ) || define( 'STACKER_URL', plugin_dir_url( __FILE__ ) );
+
 /**
  * Plugin activation callback
  *
