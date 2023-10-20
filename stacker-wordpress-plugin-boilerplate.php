@@ -69,5 +69,6 @@ if ( is_readable( STACKER_PATH . '/vendor/autoload.php' ) ) {
 	require_once STACKER_PATH . '/vendor/autoload.php';
 }
 
-$super = new \STACKER_PLUGIN\ADMIN\Admin();
-$super = new \STACKER_PLUGIN\PUBLIC\Frontend();
+// Testing class autoloading.
+new \STACKER_PLUGIN\ADMIN\Admin();
+new \STACKER_PLUGIN\TESTS\Tests();
