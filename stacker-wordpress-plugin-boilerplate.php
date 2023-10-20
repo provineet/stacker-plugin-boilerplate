@@ -58,15 +58,16 @@ function stacker_boilerplate_activate() {
 
 register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
 
-// Registering our plugin autoloaders.
-if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
-	require_once STACKER_PATH . '/inc/class-loader.php';
-	\STACKER_PLUGIN\Loader::instance();
-}
 
 // Require Composer Vendor directory autoloader if present.
 if ( is_readable( STACKER_PATH . '/vendor/autoload.php' ) ) {
 	require_once STACKER_PATH . '/vendor/autoload.php';
+}
+
+// Registering our plugin autoloaders.
+if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
+	require_once STACKER_PATH . '/inc/class-loader.php';
+	\STACKER_PLUGIN\Loader::instance();
 }
 
 // Testing class autoloading.
