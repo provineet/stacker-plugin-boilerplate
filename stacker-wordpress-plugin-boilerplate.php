@@ -53,8 +53,7 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
  * @return void
  */
 function stacker_boilerplate_activate() {
-	// Clear the permalinks after the post type has been registered.
-	flush_rewrite_rules();
+	// runs on plugin activation actions.
 }
 
 register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
