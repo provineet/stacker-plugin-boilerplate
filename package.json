@@ -4,7 +4,13 @@
   "description": "A modern WordPress plugin development boilerplate for your next awesome project.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "wp-scripts build",
+		"format": "wp-scripts format && stylelint \"**/*.scss\" --fix",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"start": "wp-scripts start",
+		"packages-update": "wp-scripts packages-update",
+		"prepare": "husky install"
   },
   "keywords": [
     "WordPress",
@@ -19,5 +25,33 @@
     "development"
   ],
   "author": "Vineet Verma",
-  "license": "GPL-2.0-only"
+  "license": "GPL-2.0-only",
+  "prettier": "@wordpress/prettier-config",
+	"stylelint": {
+		"extends": "@wordpress/stylelint-config/scss"
+	},
+	"lint-staged": {
+		"*.js": [
+			"wp-scripts lint-js",
+			"wp-scripts format"
+		],
+		"*.scss": "npx stylelint --fix"
+	},
+  "devDependencies": {
+    "@wordpress/eslint-plugin": "^17.1.0",
+    "@wordpress/prettier-config": "^3.1.0",
+    "@wordpress/scripts": "^26.15.0",
+    "eslint-config-prettier": "^9.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.0.2",
+    "lodash": "^4.17.21",
+    "stylelint": "^14.16.1"
+  },
+  "dependencies": {
+    "@wordpress/block-editor": "^12.12.0",
+    "@wordpress/blocks": "^12.21.0",
+    "@wordpress/components": "^25.10.0",
+    "@wordpress/i18n": "^4.44.0",
+    "classnames": "^2.3.2"
+  }
 }
