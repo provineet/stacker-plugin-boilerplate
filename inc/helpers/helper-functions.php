@@ -13,14 +13,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Undocumented function
  *
- * @param [type]  $var sadsd.
- * @param boolean $die sdsd.
+ * @param [type]  $variable sadsd.
+ * @param boolean $terminate sdsd.
  * @return void
  */
-function dd( $var, $die = false ) {
+function dd( $variable, $terminate = false ) {
+	if ( ! STACKER_DEVELOPMENT_MODE ) {
+		return;
+	}
 	echo '<pre>';
-	var_dump( $var );
+    // phpcs:ignore
+	var_dump( $variable );
 	echo '</pre>';
 
-	( true === $die ) && die();
+	( true === $terminate ) && die();
 }
