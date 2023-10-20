@@ -48,7 +48,7 @@ class Autoloader {
 	 */
 	public static function run( $default_path = '', $default_namespace = '' ) {
 		if ( '' === $default_path ) {
-			$default_path = STACKER_PATH . '/inc/';
+			$default_path = STACKER_PATH . 'inc/';
 		}
 
 		if ( '' === $default_namespace ) {
@@ -92,7 +92,7 @@ class Autoloader {
 	 * @access private
 	 * @static
 	 *
-	 * @param string $namespaced_class_name Class name.
+	 * @param string $namespaced_class_name Class name with namespaced path.
 	 */
 	private static function load_class( $namespaced_class_name ) {
 
@@ -104,7 +104,7 @@ class Autoloader {
 			$filename = strtolower(
 				preg_replace(
 					array( '/([a-z])([A-Z])/', '/_/', '/\\\/' ),
-					array( '$1-$2', '-', DIRECTORY_SEPARATOR ),
+					array( '$1-$2', '-', DIRECTORY_SEPARATOR . 'class-' ),
 					$namespaced_class_name
 				)
 			);
@@ -145,7 +145,7 @@ class Autoloader {
 		$namespaced_class_name = self::$default_namespace . '\\' . $class_name;
 
 		if ( ! class_exists( $class_name ) ) {
-			self::load_class( $namespaced_class_name );
+			self::load_class( $class_name );
 		}
 	}
 }

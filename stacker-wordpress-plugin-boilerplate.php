@@ -44,6 +44,8 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
 ( defined( 'STACKER_SLUG' ) ) || define( 'STACKER_SLUG', 'stacker-plugin-boilerplate' );
 ( defined( 'STACKER_PATH' ) ) || define( 'STACKER_PATH', plugin_dir_path( __FILE__ ) );
 ( defined( 'STACKER_URL' ) ) || define( 'STACKER_URL', plugin_dir_url( __FILE__ ) );
+// Set true if our plugin adds gutenbergs blocks.
+( defined( 'STACKER_BLOCKS' ) ) || define( 'STACKER_BLOCKS', true );
 
 /**
  * Plugin activation callback
@@ -56,3 +58,17 @@ function stacker_boilerplate_activate() {
 }
 
 register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
+
+// Registering our plugin autoloaders.
+if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
+	require_once STACKER_PATH . '/inc/class-loader.php';
+	\STACKER_PLUGIN\Loader::instance();
+}
+
+// Require Composer Vendor directory autoloader.
+if ( is_readable( STACKER_PATH . '/vendor/autoload.php' ) ) {
+	require_once STACKER_PATH . '/vendor/autoload.php';
+}
+
+$super = new \STACKER_PLUGIN\ADMIN\Admin();
+$super = new \STACKER_PLUGIN\PUBLIC\Frontend();
