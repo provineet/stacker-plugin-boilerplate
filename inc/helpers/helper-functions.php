@@ -11,10 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Undocumented function
+ * Dumps the passed variable
  *
- * @param [type]  $variable sadsd.
- * @param boolean $terminate sdsd.
+ * @param [any]   $variable string.
+ * @param boolean $terminate die().
  * @return void
  */
 function dd( $variable, $terminate = false ) {
