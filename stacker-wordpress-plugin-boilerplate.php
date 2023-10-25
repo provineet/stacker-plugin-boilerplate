@@ -44,7 +44,7 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
 ( defined( 'STACKER_SLUG' ) ) || define( 'STACKER_SLUG', 'stacker-plugin-boilerplate' );
 ( defined( 'STACKER_PATH' ) ) || define( 'STACKER_PATH', plugin_dir_path( __FILE__ ) );
 ( defined( 'STACKER_URL' ) ) || define( 'STACKER_URL', plugin_dir_url( __FILE__ ) );
-// Set true if our plugin adds gutenbergs blocks.
+// Set true if our plugin registers custom gutenbergs blocks.
 ( defined( 'STACKER_BLOCKS' ) ) || define( 'STACKER_BLOCKS', true );
 
 /**
