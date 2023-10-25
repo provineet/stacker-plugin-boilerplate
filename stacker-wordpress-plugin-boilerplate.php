@@ -74,29 +74,33 @@ if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
 // new \STACKER_PLUGIN\ADMIN\Admin();
 // new \STACKER_PLUGIN\TESTS\Tests();.
 
-add_action( 'init', 'register_custom_blocks' );
+// remove the all the code below if your plugin isn't creating blocks.
+if ( STACKER_BLOCKS === true ) {
+	add_action( 'init', 'register_custom_blocks' );
 
-/**
- * Registers Blocks for our plugin.
- *
- * @return void
- */
-function register_custom_blocks() {
 
-	register_block_type_from_metadata( __DIR__ . '/build/blocks/first-block' );
-	register_block_type_from_metadata( __DIR__ . '/build/blocks/second-block' );
-}
+	/**
+	 * Registers Blocks for our plugin.
+	 *
+	 * @return void
+	 */
+	function register_custom_blocks() {
 
-add_filter(
-	'block_categories_all',
-	function ( $categories ) {
-
-		// Adding a new category.
-		$categories[] = array(
-			'slug'  => 'stacker-boilerplate-category',
-			'title' => 'Stacker Blocks',
-		);
-
-		return $categories;
+		register_block_type_from_metadata( __DIR__ . '/build/blocks/first-block' );
+		register_block_type_from_metadata( __DIR__ . '/build/blocks/second-block' );
 	}
-);
+
+	add_filter(
+		'block_categories_all',
+		function ( $categories ) {
+
+			// Adding a new category.
+			$categories[] = array(
+				'slug'  => 'stacker-boilerplate-category',
+				'title' => 'Stacker Blocks',
+			);
+
+			return $categories;
+		}
+	);
+}
