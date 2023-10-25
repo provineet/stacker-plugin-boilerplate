@@ -58,6 +58,17 @@ function stacker_boilerplate_activate() {
 
 register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
 
+/**
+ * Plugin deactivation callback
+ *
+ * @return void
+ */
+function stacker_boilerplate_deactivate() {
+	// runs on plugin activation actions.
+}
+
+register_deactivation_hook( __FILE__, 'stacker_boilerplate_deactivate' );
+
 
 // Require Composer Vendor directory autoloader if present.
 if ( is_readable( STACKER_PATH . '/vendor/autoload.php' ) ) {
