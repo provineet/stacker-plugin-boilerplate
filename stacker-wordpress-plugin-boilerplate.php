@@ -11,7 +11,7 @@
  * Requires PHP:      7.2
  * Author:            Vineet Verma
  * Author URI:        https://blogohblog.com
- * Text Domain:       stacker-wordpress
+ * Text Domain:       stacker-boilerplate
  * License:           GPL v2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  *
@@ -71,5 +71,32 @@ if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
 }
 
 // Testing class autoloading.
-new \STACKER_PLUGIN\ADMIN\Admin();
-new \STACKER_PLUGIN\TESTS\Tests();
+// new \STACKER_PLUGIN\ADMIN\Admin();
+// new \STACKER_PLUGIN\TESTS\Tests();.
+
+add_action( 'init', 'register_custom_blocks' );
+
+/**
+ * Registers Blocks for our plugin.
+ *
+ * @return void
+ */
+function register_custom_blocks() {
+
+	register_block_type_from_metadata( __DIR__ . '/build/blocks/first-block' );
+	register_block_type_from_metadata( __DIR__ . '/build/blocks/second-block' );
+}
+
+add_filter(
+	'block_categories_all',
+	function ( $categories ) {
+
+		// Adding a new category.
+		$categories[] = array(
+			'slug'  => 'stacker-boilerplate-category',
+			'title' => 'Stacker Blocks',
+		);
+
+		return $categories;
+	}
+);
