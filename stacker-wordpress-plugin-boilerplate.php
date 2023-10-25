@@ -12,14 +12,14 @@
  * Author:            Vineet Verma
  * Author URI:        https://blogohblog.com
  * Text Domain:       stacker-boilerplate
- * License:           GPL v2 or later
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License:           GPL v3 or later
+ * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
  *
  * @package           Stacker
  *
  * @author            Vineet Verma
  * @copyright         2023 Vineet Verma | BlogOhBlog.com
- * @license           GPL-2.0-or-later
+ * @license           GPL-3.0-or-later
  */
 
 /*
