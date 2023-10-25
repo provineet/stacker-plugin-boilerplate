@@ -70,11 +70,16 @@ if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
 	\STACKER_PLUGIN\Loader::instance();
 }
 
-// Testing class autoloading.
-// new \STACKER_PLUGIN\ADMIN\Admin();
-// new \STACKER_PLUGIN\TESTS\Tests();.
+/**
+ * ******************************************************************************************
+ * If your plugin isn't registering custom gutenberg blocks.
+ * 1. You can remove all the code below.
+ * 2. Delete ./src/blocks directory.
+ * 3. Delete ./build/blocks directory.
+ * ******************************************************************************************
+ */
 
-// remove the all the code below if your plugin isn't creating blocks.
+// Registers custom blocks of our theme.
 if ( STACKER_BLOCKS === true ) {
 	add_action( 'init', 'register_custom_blocks' );
 
