@@ -1,3 +1,6 @@
+/**
+ * WP Scripts default webpack.config.js
+ */
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 /**
  * Internal dependencies
