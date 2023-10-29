@@ -1,0 +1,63 @@
+module.exports = {
+	// development | production
+	MODE: 'development',
+	// compress CSS & Js files?
+	COMPRESSION: true,
+	// "concat | webpack"
+	JSBUILD: 'concat',
+	browserSyncOptions: {
+		// localhost url to proxy
+		proxy: 'wpdev.local',
+		notify: false,
+	},
+	watchFiles: {
+		php: true,
+		scss: true,
+		js: true,
+		images: true,
+	},
+	PATHS: {
+		root: './',
+		src: './src',
+		js: './src/assets/js',
+		scss: './src/assets/scss',
+		images: './src/assets/img',
+		fonts: './src/assets/fonts',
+		dist: './dist',
+		devdist: './dev-dist',
+		node: './node_modules/',
+		outputcss: './assets/css',
+		outputjs: './assets/js',
+		outputimg: './assets/img',
+		outputfonts: './assets/fonts',
+		blocks: './src/blocks',
+	},
+	distIgnore: [
+		'.*',
+		'.**/*',
+		'./node_modules/**',
+		'./vendor/**',
+		'./src/assets/**',
+		'./assets/**/maps/**',
+		'./assets/**/maps/**/*.map',
+		'readme.md',
+		'package.json',
+		'package-lock.json',
+		'CHANGELOG.md',
+		'./gulpfile.js/**',
+		'composer.*',
+		'LICENSE',
+		'./.vscode/**',
+		'./dist/**',
+		'./dev-dist/**',
+	],
+	devDistIgnore: [
+		'./node_modules/**',
+		'./vendor/**',
+		'./dist/**',
+		'./dev-dist/**',
+		'./composer.json',
+		'./composer.lock',
+		'./.git/**',
+	],
+};
