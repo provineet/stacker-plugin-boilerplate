@@ -4,9 +4,9 @@
 	"description": "A modern WordPress plugin development boilerplate for your next awesome project.",
 	"main": "index.js",
 	"scripts": {
-		"build:js": "wp-scripts build",
+		"build:js": "wp-scripts build  --webpack-src-dir=./src/blocks  --output-path=./blocks",
 		"build:css": "gulp scss",
-		"build": "npm run clean && npm run packages-update && concurrently \"npm run build:js\" \"npm run build:css\"",
+		"build": "npm run clean && concurrently \"npm run build:js\" \"npm run build:css\"",
 		"format": "wp-scripts format && stylelint \"**/*.scss\" --fix",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",

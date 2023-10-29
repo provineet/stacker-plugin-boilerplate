@@ -102,8 +102,8 @@ if ( STACKER_BLOCKS === true ) {
 	 */
 	function register_custom_blocks() {
 
-		register_block_type_from_metadata( __DIR__ . '/build/blocks/first-block' );
-		register_block_type_from_metadata( __DIR__ . '/build/blocks/second-block' );
+		register_block_type_from_metadata( __DIR__ . '/blocks/first-block' );
+		register_block_type_from_metadata( __DIR__ . '/blocks/second-block' );
 	}
 
 	// adds our plugin's custom block category.
