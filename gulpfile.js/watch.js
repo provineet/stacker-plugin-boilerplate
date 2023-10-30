@@ -2,7 +2,7 @@ const { PATHS, watchFiles } = require( './gulpfile.config' );
 
 const { watch: gulpWatch, series } = require( 'gulp' );
 
-const { reloadBrowser } = require( './browsersync' );
+const { browsersync, reloadBrowser } = require( './browsersync' );
 
 const { pluginStyles, blocksEditorStyles, blocksStyles } = require( './scss' );
 const { copyimg, copyfonts } = require( './copyassets' );
@@ -40,6 +40,17 @@ function watchFonts() {
 	}
 }
 
+// TODO: make it work along side webpack compilation
+// function watchJs() {
+// 	// Watches for Images file changes inside ./src
+// 	if ( watchFiles.js === true ) {
+// 		gulpWatch( './**/*.js', { events: [ 'all', 'ready' ] }, () => {
+// 			console.log( 'fuckinbg yeah!!!!' );
+// 			reloadBrowser();
+// 		} );
+// 	}
+// }
+
 function watchPHP() {
 	// Watches for PHP files changes
 	if ( watchFiles.php === true ) {
@@ -53,7 +64,9 @@ function watchPHP() {
 
 // Watches for changes in scss, images, fonts and all .php files
 function watch() {
+	browsersync();
 	watchSCSS();
+	// watchJs();
 	watchFonts();
 	watchImg();
 	watchPHP();

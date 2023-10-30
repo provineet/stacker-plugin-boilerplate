@@ -5,7 +5,7 @@ export default function Edit() {
 	return (
 		<p { ...useBlockProps() }>
 			{ __(
-				'Stacker Boilerplate – hello from the first block editor!',
+				'Stacker Boilerplate -- hello from the first block editor!',
 				'stacker-boilerplate'
 			) }
 		</p>

@@ -10,7 +10,9 @@
 		"format": "wp-scripts format && stylelint \"**/*.scss\" --fix",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
-		"start": "wp-scripts start",
+		"start:js": "wp-scripts start --webpack-src-dir=./src/blocks  --output-path=./blocks",
+		"start:css": "gulp watch",
+		"start": "npm run clean && concurrently \"npm run start:js\" \"npm run start:css\"",
 		"packages-update": "wp-scripts packages-update",
 		"prepare": "husky install",
 		"clean": "rimraf ./dist/* ./dev-dist/* ./blocks/* ./assets/*",
@@ -46,6 +48,7 @@
 		"@wordpress/prettier-config": "^3.1.0",
 		"@wordpress/scripts": "^26.15.0",
 		"autoprefixer": "^10.4.16",
+		"browser-sync": "^2.29.3",
 		"concurrently": "^8.2.2",
 		"css-mqpacker": "^7.0.0",
 		"cssnano": "^6.0.1",
@@ -76,7 +79,6 @@
 		"@wordpress/blocks": "^12.21.0",
 		"@wordpress/components": "^25.10.0",
 		"@wordpress/i18n": "^4.44.0",
-		"browser-sync": "^2.29.3",
 		"classnames": "^2.3.2"
 	}
 }

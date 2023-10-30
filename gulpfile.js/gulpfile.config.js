@@ -11,9 +11,9 @@ module.exports = {
 		notify: false,
 	},
 	watchFiles: {
-		php: true,
+		php: false,
 		scss: true,
-		js: false,
+		js: true,
 		images: true,
 	},
 	PATHS: {
@@ -31,6 +31,7 @@ module.exports = {
 		outputimg: './assets/img',
 		outputfonts: './assets/fonts',
 		blocks: './src/blocks',
+		outputblocks: './blocks',
 	},
 	distIgnore: [
 		'.*',
