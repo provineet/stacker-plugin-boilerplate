@@ -50,6 +50,8 @@ module.exports = {
 		'./dist/**',
 		'./dev-dist/**',
 		'.husky/**',
+		'webpack.config.js',
+		'todo',
 	],
 	devDistIgnore: [
 		'./node_modules/**',

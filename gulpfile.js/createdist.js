@@ -23,7 +23,7 @@ function cleandevdist( done ) {
 
 // Create a dist folder
 function createDist( distFolder, ignoreFiles ) {
-	const themeName = nodePath
+	const pluginName = nodePath
 		.resolve( __dirname, '..' )
 		.split( nodePath.sep )
 		.pop();
@@ -32,8 +32,8 @@ function createDist( distFolder, ignoreFiles ) {
 		buffer: true,
 		dot: true,
 	} )
-		.pipe( dest( `${ distFolder }/${ themeName }` ) )
-		.pipe( zip( `${ themeName }.zip` ) )
+		.pipe( dest( `${ distFolder }/${ pluginName }` ) )
+		.pipe( zip( `${ pluginName }.zip` ) )
 		.pipe( dest( distFolder ) );
 }
 
