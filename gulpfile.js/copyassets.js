@@ -11,4 +11,6 @@ function copyFonts( cb ) {
 	cb();
 }
 
-module.exports = parallel( copyImg, copyFonts );
+exports.copyassets = parallel( copyImg, copyFonts );
+exports.copyimg = copyImg;
+exports.copyfonts = copyFonts;

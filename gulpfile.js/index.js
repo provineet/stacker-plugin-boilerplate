@@ -1,7 +1,12 @@
 const { scss } = require( './scss' );
-const copyAssets = require( './copyassets' );
+const { copyassets } = require( './copyassets' );
+const { watch } = require( './watch' );
+const { build, devbuild } = require( './createdist' );
 
 module.exports = {
 	scss,
-	copyAssets,
+	copyassets,
+	watch,
+	build,
+	devbuild,
 };

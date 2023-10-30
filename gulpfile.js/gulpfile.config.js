@@ -7,13 +7,13 @@ module.exports = {
 	JSBUILD: 'concat',
 	browserSyncOptions: {
 		// localhost url to proxy
-		proxy: 'wpdev.local',
+		proxy: 'localhost:10018',
 		notify: false,
 	},
 	watchFiles: {
 		php: true,
 		scss: true,
-		js: true,
+		js: false,
 		images: true,
 	},
 	PATHS: {
@@ -36,8 +36,7 @@ module.exports = {
 		'.*',
 		'.**/*',
 		'./node_modules/**',
-		'./vendor/**',
-		'./src/assets/**',
+		'./src/**',
 		'./assets/**/maps/**',
 		'./assets/**/maps/**/*.map',
 		'readme.md',
@@ -50,14 +49,13 @@ module.exports = {
 		'./.vscode/**',
 		'./dist/**',
 		'./dev-dist/**',
+		'.husky/**',
 	],
 	devDistIgnore: [
 		'./node_modules/**',
 		'./vendor/**',
 		'./dist/**',
 		'./dev-dist/**',
-		'./composer.json',
-		'./composer.lock',
 		'./.git/**',
 	],
 };

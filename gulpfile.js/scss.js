@@ -62,3 +62,6 @@ function blocksStyles() {
 }
 
 exports.scss = gulp.parallel( pluginStyles, blocksEditorStyles, blocksStyles );
+exports.pluginStyles = pluginStyles;
+exports.blocksEditorStyles = blocksEditorStyles;
+exports.blocksStyles = blocksStyles;
