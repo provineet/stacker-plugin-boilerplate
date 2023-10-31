@@ -7,8 +7,12 @@ module.exports = {
 	JSBUILD: 'concat',
 	browserSyncOptions: {
 		// localhost url to proxy
-		proxy: 'localhost:10018',
-		notify: false,
+		port: 10018,
+		notify: true,
+		ui: false,
+		proxy: {
+			target: 'localhost:10018',
+		},
 	},
 	watchFiles: {
 		php: false,

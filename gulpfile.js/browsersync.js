@@ -6,14 +6,7 @@ const browserSync = require( 'browser-sync' ).create();
 // Run: gulp browsersync
 // Starts browser-sync task for starting the server.
 function browsersync() {
-	return browserSync.init( {
-		port: 10018,
-		notify: true,
-		ui: false,
-		proxy: {
-			target: 'localhost:10018',
-		},
-	} );
+	return browserSync.init( browserSyncOptions );
 }
 
 function reloadBrowser( done ) {
