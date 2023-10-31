@@ -16,8 +16,9 @@ function browsersync() {
 	} );
 }
 
-function reloadBrowser() {
-	return browserSync.reload();
+function reloadBrowser( done ) {
+	browserSync.reload();
+	done();
 }
 
 module.exports = { browsersync, reloadBrowser };

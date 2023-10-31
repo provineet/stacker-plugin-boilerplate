@@ -40,16 +40,16 @@ function watchFonts() {
 	}
 }
 
-// TODO: make it work along side webpack compilation
-// function watchJs() {
-// 	// Watches for Images file changes inside ./src
-// 	if ( watchFiles.js === true ) {
-// 		gulpWatch( './**/*.js', { events: [ 'all', 'ready' ] }, () => {
-// 			console.log( 'fuckinbg yeah!!!!' );
-// 			reloadBrowser();
-// 		} );
-// 	}
-// }
+function watchJs() {
+	// Watches for Images file changes inside ./src
+	if ( watchFiles.js === true ) {
+		gulpWatch(
+			PATHS.blocks + '/**/*.js',
+			{ delay: 500 },
+			series( reloadBrowser )
+		);
+	}
+}
 
 function watchPHP() {
 	// Watches for PHP files changes
@@ -66,7 +66,7 @@ function watchPHP() {
 function watch() {
 	browsersync();
 	watchSCSS();
-	// watchJs();
+	watchJs();
 	watchFonts();
 	watchImg();
 	watchPHP();
