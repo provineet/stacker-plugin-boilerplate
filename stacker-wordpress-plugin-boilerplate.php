@@ -81,6 +81,7 @@ if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
 	\STACKER_PLUGIN\Loader::instance();
 }
 
+
 /**
  * ******************************************************************************************
  * If your plugin isn't registering custom gutenberg blocks.
