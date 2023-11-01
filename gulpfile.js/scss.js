@@ -7,8 +7,6 @@ const autoprefixer = require( 'autoprefixer' ),
 	gulp = require( 'gulp' ),
 	sass = require( 'gulp-sass' )( require( 'sass' ) ),
 	postcss = require( 'gulp-postcss' ),
-	header = require( 'gulp-header' ),
-	footer = require( 'gulp-footer' ),
 	concat = require( 'gulp-concat' ),
 	path = require( 'path' );
 
@@ -31,9 +29,7 @@ function pluginStyles() {
 	return gulp
 		.src( [ PATHS.scss + '/admin.scss', PATHS.scss + '/public.scss' ] )
 		.pipe( sass( sassOptions ).on( 'error', sass.logError ) )
-		.pipe( header( '#start-resizable-editor-section{display:none}' ) )
 		.pipe( postcss( postCSSOptions ) )
-		.pipe( footer( '#end-resizable-editor-section{display:none}' ) )
 		.pipe( gulp.dest( PATHS.outputcss ) );
 }
 
@@ -43,9 +39,7 @@ function blocksEditorStyles() {
 		.src( [ PATHS.blocks + '/**/editor.scss' ] )
 		.pipe( sass( sassOptions ).on( 'error', sass.logError ) )
 		.pipe( concat( 'editor_blocks.css' ) )
-		.pipe( header( '#start-resizable-editor-section{display:none}' ) )
 		.pipe( postcss( postCSSOptions ) )
-		.pipe( footer( '#end-resizable-editor-section{display:none}' ) )
 		.pipe( gulp.dest( PATHS.outputcss ) );
 }
 
@@ -55,9 +49,7 @@ function blocksStyles() {
 		.src( [ PATHS.blocks + '/**/style.scss' ] )
 		.pipe( sass( sassOptions ).on( 'error', sass.logError ) )
 		.pipe( concat( 'frontend_blocks.css' ) )
-		.pipe( header( '#start-resizable-editor-section{display:none}' ) )
 		.pipe( postcss( postCSSOptions ) )
-		.pipe( footer( '#end-resizable-editor-section{display:none}' ) )
 		.pipe( gulp.dest( PATHS.outputcss ) );
 }
 

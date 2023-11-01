@@ -1,1 +1,0 @@
-{"version":3,"file":"../assets/js/public.js","mappings":";;;;;AAAA;AACAA,OAAO,CAACC,GAAG,CAAE,8BAA+B,CAAC,C","sources":["webpack://stacker-wordpress-plugin-boilerplate/./src/assets/js/public.js"],"sourcesContent":["// eslint-disable-next-line no-console\nconsole.log( 'Hello from the public script' );\n"],"names":["console","log"],"sourceRoot":""}

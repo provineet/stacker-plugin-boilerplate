@@ -97,7 +97,10 @@ class Loader {
 	 *
 	 * @return void
 	 */
-	private function bootstrap_plugin() {}
+	private function bootstrap_plugin() {
+		// bootstrapping admin class.
+		$admin = new \STACKER_PLUGIN\ADMIN\Admin();
+	}
 
 	/**
 	 * Clone.

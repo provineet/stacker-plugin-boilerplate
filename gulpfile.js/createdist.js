@@ -37,20 +37,12 @@ function createDist( distFolder, ignoreFiles ) {
 		.pipe( dest( distFolder ) );
 }
 
-// Create a production dist
+// Create a distributable version of plugin.
 function dist() {
+	if ( process.argv[ 3 ] === '--dev' ) {
+		return createDist( PATHS.devdist, devDistIgnore );
+	}
 	return createDist( PATHS.dist, distIgnore );
 }
 
-// Create a development dist
-function devdist() {
-	return createDist( PATHS.devdist, devDistIgnore );
-}
-
-// Build a production dist
-const build = series( cleandist, dist );
-
-// Build a dist for development
-const devbuild = series( cleandevdist, devdist );
-
-module.exports = { build, devbuild };
+exports.build = series( cleandist, cleandevdist, dist );

@@ -98,8 +98,6 @@ class Autoloader {
 
 		$classes_map = self::get_classes_map();
 
-		dd( $namespaced_class_name );
-
 		if ( isset( $classes_map[ $namespaced_class_name ] ) ) {
 			$filename = self::$default_path . DIRECTORY_SEPARATOR . $classes_map[ $namespaced_class_name ];
 		} else {
@@ -114,8 +112,6 @@ class Autoloader {
 			$filename = self::$default_path . $filename . '.php';
 
 		}
-
-		dd( $filename );
 
 		if ( is_readable( $filename ) ) {
 			include_once $filename;

@@ -17,6 +17,7 @@ class Admin {
 	 * Undocumented function
 	 */
 	public function __construct() {
-		echo 'CLASS CREATED';
+		// registering admin hooks.
+		$hooks = new Hooks();
 	}
 }
