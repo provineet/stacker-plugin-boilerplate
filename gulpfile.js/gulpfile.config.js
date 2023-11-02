@@ -57,6 +57,7 @@ module.exports = {
 		'.husky/**',
 		'webpack.config.js',
 		'todo',
+		'./wordpress/',
 	],
 	devDistIgnore: [
 		'./node_modules/**',
