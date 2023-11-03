@@ -30,11 +30,23 @@ define( 'WP_DEBUG', true );
 // WARNING WARNING WARNING!
 // These tests will DROP ALL TABLES in the database with the prefix named below.
 // DO NOT use a production database or one that is shared with something else.
+// 
+// ***************** FOR WSL ****************************
+// - Install WP CLI: https://wp-cli.org/#installing
+// - You must have PHP & mysql installed in your Ubuntu distro
+// - PHP is installed by default: you might have to install a few PHP extensions that composer install command throws error for and you're good to go.
+// - Install mysql https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-database
+// - Create a Database in your mysql wp_testing
+// 
+// **************** Using WP Local **********************
+// - Access your wp local database adminer and create a database wp_testing
+// - To run tests in wp local env: run your wp installation terminal by click on "Open Site Shell" button in your wp local dashboard. 
 
-define( 'DB_NAME'       , getenv( 'WP_DB_NAME' ) ?: 'testing' );
+
+define( 'DB_NAME'       , getenv( 'WP_DB_NAME' ) ?: 'wp_testing' );
 define( 'DB_USER'       , getenv( 'WP_DB_USER' ) ?: 'root' );
-define( 'DB_PASSWORD'   , getenv( 'WP_DB_PASS' ) ?: 'root' );
-define( 'DB_HOST'       , 'localhost' );
+define( 'DB_PASSWORD'   , getenv( 'WP_DB_PASS' ) ?: '' );
+define( 'DB_HOST'       , 'localhost:3306' );
 define( 'DB_CHARSET'    , 'utf8' );
 define( 'DB_COLLATE'    , '' );
 
