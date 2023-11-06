@@ -34,6 +34,7 @@
 		}
 	},
 	"scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+		"post-update-cmd": "sudo generate-stubs ./vendor/wp-phpunit/wp-phpunit --out=./vendor/php-stubs/wp-phpunit/wp-phpunit.php"
     }
 }

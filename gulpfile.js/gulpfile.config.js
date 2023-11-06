@@ -58,6 +58,7 @@ module.exports = {
 		'webpack.config.js',
 		'todo',
 		'./wordpress/',
+		'./php-stubs/',
 	],
 	devDistIgnore: [
 		'./node_modules/**',
