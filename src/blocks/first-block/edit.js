@@ -6,7 +6,7 @@ export default function Edit() {
 	return (
 		<p { ...useBlockProps() }>
 			{ __(
-				'Stacker Boilerplate - hello from the first block editor!',
+				"Stacker Boilerplate - Hello Sparky!!! I'm your first block getting edited right in the Gutenberg editor!",
 				'stacker-boilerplate'
 			) }
 		</p>
