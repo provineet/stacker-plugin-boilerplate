@@ -19,9 +19,7 @@
 		"clean:dist": "rimraf dist dev-dist",
 		"clean": "npm run clean:build && npm run clean:dist",
 		"dist": "gulp build",
-		"devdist": "gulp build --dev",
-		"phpsniff": "gulp phpsniff",
-		"phpcbf": "composer "
+		"devdist": "gulp build --dev"
 	},
 	"keywords": [
 		"WordPress",
@@ -47,7 +45,7 @@
 			"wp-scripts format"
 		],
 		"*.scss": "npx stylelint --fix",
-		"*.php": "npm run phpsniff"
+		"*.php": "composer run phpcs"
 	},
 	"devDependencies": {
 		"@wordpress/eslint-plugin": "^17.1.0",
