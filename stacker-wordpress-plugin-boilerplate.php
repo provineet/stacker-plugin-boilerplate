@@ -68,7 +68,7 @@ function stacker_plugin_deactivate() {
 	// runs on plugin activation actions.
 }
 
-register_deactivation_hook( __FILE__, 'stacker_plugin_deactivate' );
+register_deactivation_hookw( __FILE__, 'stacker_plugin_deactivate' );
 
 
 // Require Composer Vendor directory autoloader if present.

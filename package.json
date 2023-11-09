@@ -46,7 +46,8 @@
 			"wp-scripts lint-js",
 			"wp-scripts format"
 		],
-		"*.scss": "npx stylelint --fix"
+		"*.scss": "npx stylelint --fix",
+		"*.php": "npm run phpsniff"
 	},
 	"devDependencies": {
 		"@wordpress/eslint-plugin": "^17.1.0",
