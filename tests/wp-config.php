@@ -1,7 +1,7 @@
 <?php
 
 /* Path to the WordPress codebase you'd like to test. Add a forward slash in the end. */
-define( 'ABSPATH', dirname( dirname( __FILE__ ) ) . '/wordpress/' );
+define( 'ABSPATH', dirname( __DIR__ ) . '/wordpress/' );
 
 /*
  * Path to the theme to test with.
@@ -31,12 +31,12 @@ define( 'WP_DEBUG', true );
 // These tests will DROP ALL TABLES in the database with the prefix named below.
 // DO NOT use a production database or one that is shared with something else.
 
-define( 'DB_NAME'       , getenv( 'WP_DB_NAME' ) ?: 'testing' );
-define( 'DB_USER'       , getenv( 'WP_DB_USER' ) ?: 'root' );
-define( 'DB_PASSWORD'   , getenv( 'WP_DB_PASS' ) ?: 'root' );
-define( 'DB_HOST'       , 'localhost' );
-define( 'DB_CHARSET'    , 'utf8' );
-define( 'DB_COLLATE'    , '' );
+define( 'DB_NAME', getenv( 'WP_DB_NAME' ) ?: 'testing' );
+define( 'DB_USER', getenv( 'WP_DB_USER' ) ?: 'root' );
+define( 'DB_PASSWORD', getenv( 'WP_DB_PASS' ) ?: 'root' );
+define( 'DB_HOST', 'localhost' );
+define( 'DB_CHARSET', 'utf8' );
+define( 'DB_COLLATE', '' );
 
 /**#@+
  * Authentication Unique Keys and Salts.
@@ -44,14 +44,14 @@ define( 'DB_COLLATE'    , '' );
  * Change these to different unique phrases!
  * You can generate these using the {@link https://api.wordpress.org/secret-key/1.1/salt/ WordPress.org secret-key service}
  */
-define('AUTH_KEY',         'nJKcyeLV5l3fl+KIEFM6pYDWUVXCZBRfcUr8QGO1LhqvCXse/71bu0X6Z1W/GtAuTM9Iy60PyyVrLZK3BxWm+A==');
-define('SECURE_AUTH_KEY',  'k4LzDnhKonumoMaJNFIy7cFZGO33UcHvsBtOs9BJhOwR2xjMx7QCh7NRiqavO6No+Dc17//PlNwHdmh+DRGZ1A==');
-define('LOGGED_IN_KEY',    'VrnSgI6ok7V59WwAahMf/iYdlEMmk0d4zELJMvfLD3CWMUUY6ktCJzGSMo4vsRkuBKopsGjx2XffbQcUvZfP/g==');
-define('NONCE_KEY',        'SmOKcGVPJJ7CLh1mFa7qqznnP0dW5A0uWnS6o5lgIppL468xB93yBkZFmOsQsiXXl7emC4IOylnzxWh/vuKtmw==');
-define('AUTH_SALT',        'expyeLJU1vqrLmw9em5Jhy8zjesyCIiqQVD9cG9rw/TtrYzPxyZPVZTXCo8aDrqGF6S0tGg+ScLOdnl6ZS6paQ==');
-define('SECURE_AUTH_SALT', 'hduU7iQOF/AhyXAdv2hqvQxzXgtm1j9Yxuy2wJRBXHDciZxbRuD0FQcEozO+YMzzy0y0Ydf7QWfiMaefoRXamg==');
-define('LOGGED_IN_SALT',   '+TPKGIQZTIyZvc73f01f705H4SIhWAyJBKkpevVqmjoAZ0iIWdF2Zl24Lm+Y9aQ4paiMUSr818AtmfR/oeT+Ew==');
-define('NONCE_SALT',       'NMqc8sd9ikHuoFzeXeD04K8d8XsGtRdRwA4FSIk/EQLT1HsgVzuEVFh+m55Cydx83xxoy3NTlizhw2jPHNznxg==');
+define( 'AUTH_KEY', 'nJKcyeLV5l3fl+KIEFM6pYDWUVXCZBRfcUr8QGO1LhqvCXse/71bu0X6Z1W/GtAuTM9Iy60PyyVrLZK3BxWm+A==' );
+define( 'SECURE_AUTH_KEY', 'k4LzDnhKonumoMaJNFIy7cFZGO33UcHvsBtOs9BJhOwR2xjMx7QCh7NRiqavO6No+Dc17//PlNwHdmh+DRGZ1A==' );
+define( 'LOGGED_IN_KEY', 'VrnSgI6ok7V59WwAahMf/iYdlEMmk0d4zELJMvfLD3CWMUUY6ktCJzGSMo4vsRkuBKopsGjx2XffbQcUvZfP/g==' );
+define( 'NONCE_KEY', 'SmOKcGVPJJ7CLh1mFa7qqznnP0dW5A0uWnS6o5lgIppL468xB93yBkZFmOsQsiXXl7emC4IOylnzxWh/vuKtmw==' );
+define( 'AUTH_SALT', 'expyeLJU1vqrLmw9em5Jhy8zjesyCIiqQVD9cG9rw/TtrYzPxyZPVZTXCo8aDrqGF6S0tGg+ScLOdnl6ZS6paQ==' );
+define( 'SECURE_AUTH_SALT', 'hduU7iQOF/AhyXAdv2hqvQxzXgtm1j9Yxuy2wJRBXHDciZxbRuD0FQcEozO+YMzzy0y0Ydf7QWfiMaefoRXamg==' );
+define( 'LOGGED_IN_SALT', '+TPKGIQZTIyZvc73f01f705H4SIhWAyJBKkpevVqmjoAZ0iIWdF2Zl24Lm+Y9aQ4paiMUSr818AtmfR/oeT+Ew==' );
+define( 'NONCE_SALT', 'NMqc8sd9ikHuoFzeXeD04K8d8XsGtRdRwA4FSIk/EQLT1HsgVzuEVFh+m55Cydx83xxoy3NTlizhw2jPHNznxg==' );
 
 $table_prefix = 'wpphpunittests_';   // Only numbers, letters, and underscores please!
 

@@ -1,3 +1,7 @@
 <?php
-	// Silence is golden.
-	// Hide file structure from users on unprotected servers.
+/**
+ * Silence is golden
+ * Empty file to hide file structure from users on unprotected servers.
+ *
+ * @package stacker
+ */

@@ -20,7 +20,8 @@
 		"clean": "npm run clean:build && npm run clean:dist",
 		"dist": "gulp build",
 		"devdist": "gulp build --dev",
-		"phpsniff": "gulp phpsniff"
+		"phpsniff": "gulp phpsniff",
+		"phpcbf": "composer "
 	},
 	"keywords": [
 		"WordPress",

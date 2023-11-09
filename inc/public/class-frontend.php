@@ -6,6 +6,7 @@
  * @since 1.0
  */
 
+//  phpcs:ignore
 namespace STACKER_PLUGIN\PUBLIC;
 
 /**

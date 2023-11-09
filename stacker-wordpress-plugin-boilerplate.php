@@ -1,9 +1,9 @@
 <?php
 /**
- * Stacker Plugin Boilerplate
+ * Stacker Boilerplate Plugin
  *
  * @wordpress-plugin
- * Plugin Name:       Stacker Plugin Boilerplate
+ * Plugin Name:       Stacker Boilerplate Plugin
  * Plugin URI:        https://blogohblog.com/stacker-wordpress-plugin-boilerplate
  * Description:       A modern WordPress Plugin Development boilerplate for your next awesome project.
  * Version:           1.0.0
@@ -38,47 +38,47 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
  */
 
 // our plugin constants.
-( defined( 'STACKER_DEVELOPMENT_MODE' ) ) || define( 'STACKER_DEVELOPMENT_MODE', true );
-( defined( 'STACKER_NAME' ) ) || define( 'STACKER_NAME', 'Stacker Plugin Boilerplate' );
-( defined( 'STACKER_VERSION' ) ) || define( 'STACKER_VERSION', '1.0.0' );
-( defined( 'STACKER_SLUG' ) ) || define( 'STACKER_SLUG', 'stacker-plugin-boilerplate' );
-( defined( 'STACKER_PATH' ) ) || define( 'STACKER_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-( defined( 'STACKER_URI' ) ) || define( 'STACKER_URI', trailingslashit( plugin_dir_url( __FILE__ ) ) );
-( defined( 'STACKER_ASSETS' ) ) || define( 'STACKER_ASSETS', STACKER_URI . '/assets/' );
+( defined( 'STACKER_PLUGIN_DEVELOPMENT_MODE' ) ) || define( 'STACKER_PLUGIN_DEVELOPMENT_MODE', true );
+( defined( 'STACKER_PLUGIN_NAME' ) ) || define( 'STACKER_PLUGIN_NAME', 'Stacker Plugin Boilerplate' );
+( defined( 'STACKER_PLUGIN_VERSION' ) ) || define( 'STACKER_PLUGIN_VERSION', '1.0.0' );
+( defined( 'STACKER_PLUGIN_SLUG' ) ) || define( 'STACKER_PLUGIN_SLUG', 'stacker-plugin-boilerplate' );
+( defined( 'STACKER_PLUGIN_PATH' ) ) || define( 'STACKER_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+( defined( 'STACKER_PLUGIN_URI' ) ) || define( 'STACKER_PLUGIN_URI', trailingslashit( plugin_dir_url( __FILE__ ) ) );
+( defined( 'STACKER_PLUGIN_ASSETS' ) ) || define( 'STACKER_PLUGIN_ASSETS', STACKER_PLUGIN_URI . '/assets/' );
 // Set true if our plugin registers custom gutenbergs blocks.
-( defined( 'STACKER_BLOCKS' ) ) || define( 'STACKER_BLOCKS', true );
+( defined( 'STACKER_PLUGIN_BLOCKS' ) ) || define( 'STACKER_PLUGIN_BLOCKS', true );
 
 /**
  * Plugin activation callback
  *
  * @return void
  */
-function stacker_boilerplate_activate() {
+function stacker_plugin_activate() {
 	// runs on plugin activation actions.
 }
 
-register_activation_hook( __FILE__, 'stacker_boilerplate_activate' );
+register_activation_hook( __FILE__, 'stacker_plugin_activate' );
 
 /**
  * Plugin deactivation callback
  *
  * @return void
  */
-function stacker_boilerplate_deactivate() {
+function stacker_plugin_deactivate() {
 	// runs on plugin activation actions.
 }
 
-register_deactivation_hook( __FILE__, 'stacker_boilerplate_deactivate' );
+register_deactivation_hook( __FILE__, 'stacker_plugin_deactivate' );
 
 
 // Require Composer Vendor directory autoloader if present.
-if ( is_readable( STACKER_PATH . '/vendor/autoload.php' ) ) {
-	require_once STACKER_PATH . '/vendor/autoload.php';
+if ( is_readable( STACKER_PLUGIN_PATH . '/vendor/autoload.php' ) ) {
+	require_once STACKER_PLUGIN_PATH . '/vendor/autoload.php';
 }
 
 // Registering our plugin autoloaders.
-if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
-	require_once STACKER_PATH . '/inc/class-loader.php';
+if ( is_readable( STACKER_PLUGIN_PATH . '/inc/class-loader.php' ) ) {
+	require_once STACKER_PLUGIN_PATH . '/inc/class-loader.php';
 	\STACKER_PLUGIN\Loader::instance();
 }
 
@@ -93,15 +93,15 @@ if ( is_readable( STACKER_PATH . '/inc/class-loader.php' ) ) {
  */
 
 // Registers custom blocks of our theme.
-if ( STACKER_BLOCKS === true ) {
-	add_action( 'init', 'register_custom_blocks' );
+if ( STACKER_PLUGIN_BLOCKS === true ) {
+	add_action( 'init', 'stacker_plugin_register_custom_blocks' );
 
 	/**
 	 * Registers Blocks for our plugin.
 	 *
 	 * @return void
 	 */
-	function register_custom_blocks() {
+	function stacker_plugin_register_custom_blocks() {
 
 		register_block_type_from_metadata( __DIR__ . '/blocks/first-block' );
 		register_block_type_from_metadata( __DIR__ . '/blocks/second-block' );

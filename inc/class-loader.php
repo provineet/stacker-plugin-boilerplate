@@ -2,9 +2,8 @@
 /**
  * Loader Class
  *
- * @package WordPress
- * @subpackage Bootflow
- * @since 1.1
+ * @package Stacker
+ * @since 1.0
  */
 
 namespace STACKER_PLUGIN;
@@ -68,7 +67,7 @@ class Loader {
 	 * @access private
 	 */
 	private function register_classes_autoloader() {
-		require_once STACKER_PATH . '/inc/class-autoloader.php';
+		require_once STACKER_PLUGIN_PATH . '/inc/class-autoloader.php';
 		Autoloader::run();
 	}
 
@@ -82,11 +81,9 @@ class Loader {
 	 */
 	private function include_functions_files() {
 
-		$files = glob( STACKER_PATH . '/inc/helpers/*-functions.php' );
+		$files = glob( STACKER_PLUGIN_PATH . '/inc/helpers/*-functions.php' );
 		foreach ( $files as $file ) {
-
 			require_once $file;
-
 		}
 	}
 
@@ -112,7 +109,7 @@ class Loader {
 	 */
 	public function __clone() {
 		// Cloning instances of the class is forbidden.
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'bootflow' ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-plugin' ), '1.0.0' );
 	}
 
 	/**
@@ -125,6 +122,6 @@ class Loader {
 	 */
 	public function __wakeup() {
 		// Unserializing instances of the class is forbidden.
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'bootflow' ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-plugin' ), '1.0.0' );
 	}
 }

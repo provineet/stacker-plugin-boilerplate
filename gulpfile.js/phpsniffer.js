@@ -1,6 +1,7 @@
 const gulp = require( 'gulp' );
 const phpcs = require( 'gulp-phpcs' );
 
+// PHPCS sniffs using WordPress standards.
 function phpsniff() {
 	return (
 		gulp
@@ -14,12 +15,12 @@ function phpsniff() {
 			.pipe(
 				phpcs( {
 					bin: './vendor/bin/phpcs',
-					standard: 'PSR2',
-					warningSeverity: 0,
+					standard: '.phpcs.xml.dist',
+					warningSeverity: 1,
 				} )
 			)
 			// Log all problems that was found
-			.pipe( phpcs.reporter( 'log' ) )
+			.pipe( phpcs.reporter( 'fail' ) )
 	);
 }
 

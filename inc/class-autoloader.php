@@ -48,7 +48,7 @@ class Autoloader {
 	 */
 	public static function run( $default_path = '', $default_namespace = '' ) {
 		if ( '' === $default_path ) {
-			$default_path = STACKER_PATH . 'inc/';
+			$default_path = STACKER_PLUGIN_PATH . 'inc/';
 		}
 
 		if ( '' === $default_namespace ) {
@@ -110,7 +110,6 @@ class Autoloader {
 			);
 
 			$filename = self::$default_path . $filename . '.php';
-
 		}
 
 		if ( is_readable( $filename ) ) {

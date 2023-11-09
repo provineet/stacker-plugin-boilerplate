@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param boolean $terminate die().
  * @return void
  */
-function dd( $variable, $terminate = false ) {
-	if ( ! STACKER_DEVELOPMENT_MODE ) {
+function stacker_plugin_dd( $variable, $terminate = false ) {
+	if ( ! STACKER_PLUGIN_DEVELOPMENT_MODE ) {
 		return;
 	}
 	echo '<pre>';
