@@ -19,7 +19,8 @@
 		"clean:dist": "rimraf dist dev-dist",
 		"clean": "npm run clean:build && npm run clean:dist",
 		"dist": "gulp build",
-		"devdist": "gulp build --dev"
+		"devdist": "gulp build --dev",
+		"phpsniff": "gulp phpsniff"
 	},
 	"keywords": [
 		"WordPress",
