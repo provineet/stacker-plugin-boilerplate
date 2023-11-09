@@ -2,4 +2,6 @@
 /tests/
 /vendor/
 /wordpress/
-/gulpfile.js/**/**
+/gulpfile.js/
+/blocks/
+/assets/

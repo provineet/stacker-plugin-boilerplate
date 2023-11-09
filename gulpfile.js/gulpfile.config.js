@@ -59,6 +59,8 @@ module.exports = {
 		'todo',
 		'./wordpress/',
 		'./php-stubs/',
+		'./phpunit.xml.dist',
+		'./tests/**/**',
 	],
 	devDistIgnore: [
 		'./node_modules/**',

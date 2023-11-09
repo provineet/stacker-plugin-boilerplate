@@ -2,7 +2,7 @@
 	"name": "vineet/stacker-wordpress-plugin-boilerplate",
 	"description": "A modern WordPress Plugin Development boilerplate for your next awesome project.",
 	"type": "project",
-	"license": "GPL-2-only",
+	"license": "GPL-3-only",
 	"autoload": {
 		"psr-4": {
 			"STACKER_PLUGIN\\": "inc/"
@@ -15,18 +15,19 @@
 		}
 	],
 	"require": {
-        "php": "^5.6 || ^7.0 || ^8.0"
-    },
+		"php": "^5.6 || ^7.0 || ^8.0"
+	},
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.0",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"php-stubs/wordpress-stubs": "^6.3",
 		"php-stubs/woocommerce-stubs": "^8.2",
 		"phpunit/phpunit": "^5 || ^6 || ^7 || ^8",
-        "roots/wordpress": "^5.0",
-        "wp-phpunit/wp-phpunit": "^5.0",
-        "yoast/phpunit-polyfills": "^1.0",
-		"phpcompatibility/phpcompatibility-wp": "*"
+		"roots/wordpress": "^5.0",
+		"wp-phpunit/wp-phpunit": "^5.0",
+		"yoast/phpunit-polyfills": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"php-stubs/generator": "*"
 	},
 	"config": {
 		"allow-plugins": {
@@ -35,8 +36,8 @@
 		}
 	},
 	"scripts": {
-        "test": "phpunit",
-		"post-update-cmd": "sudo generate-stubs ./vendor/wp-phpunit/wp-phpunit --out=./vendor/php-stubs/wp-phpunit/wp-phpunit.php",
+		"test": "phpunit",
+		"post-update-cmd": "sudo ./vendor/bin/generate-stubs ./vendor/wp-phpunit/wp-phpunit --out=./vendor/php-stubs/wp-phpunit/wp-phpunit.php",
 		"phpcs": "vendor/bin/phpcs"
-    }
+	}
 }

@@ -18,7 +18,7 @@
 		"clean:build": "rimraf blocks assets",
 		"clean:dist": "rimraf dist dev-dist",
 		"clean": "npm run clean:build && npm run clean:dist",
-		"dist": "gulp build",
+		"dist": "npm run build && composer install --no-dev && gulp build && composer install",
 		"devdist": "gulp build --dev"
 	},
 	"keywords": [
