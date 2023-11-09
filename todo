@@ -1,0 +1,5 @@
+TODO:
+    ☐ Test dist commands if they are working fine.
+    ☐ Include JEST testing for javascript blocks and files.
+    ☐ Create a docker compose to run testing in an isolated environment. Or may be just write a docker compose that could act as an independent directory to develop the plugin.
+    ☐ Create an NPM package that would bootstrap the entire development experience.
