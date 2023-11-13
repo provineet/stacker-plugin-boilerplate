@@ -34,18 +34,23 @@ define( 'WP_DEBUG', true );
 // ***************** FOR WSL ****************************
 // - Install WP CLI: https://wp-cli.org/#installing
 // - You must have PHP & mysql installed in your Ubuntu distro
-// - PHP is installed by default: you might have to install a few PHP extensions that composer install command throws error for and you're good to go.
+// - PHP is installed by default: you might have to install a f ew PHP extensions that composer install command throws error for and you're good to go.
 // - Install mysql https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-database
 // - Create a Database in your mysql wp_testing
 // 
 // **************** Using WP Local **********************
 // - Access your wp local database adminer and create a database wp_testing
-// - To run tests in wp local env: run your wp installation terminal by click on "Open Site Shell" button in your wp local dashboard. 
+// - To run tests in wp local env: run your wp installation terminal by click on "Open Site Shell" button in your wp local dashboard.
+// 
+// **************** Using INCLUDED DOCKER COMPOSE **********************
+// - Access your docker database adminer using localhost:8082
+// - Create a database name 'wptests'
 
-define( 'DB_NAME', getenv( 'WP_DB_NAME' ) ?: 'testing' );
-define( 'DB_USER', getenv( 'WP_DB_USER' ) ?: 'root' );
-define( 'DB_PASSWORD', getenv( 'WP_DB_PASS' ) ?: 'root' );
-define( 'DB_HOST', 'localhost' );
+
+define( 'DB_NAME', 'wptests' );
+define( 'DB_USER', 'root' );
+define( 'DB_PASSWORD', 'root' );
+define( 'DB_HOST', '127.0.0.1:3308' );
 define( 'DB_CHARSET', 'utf8' );
 define( 'DB_COLLATE', '' );
 
@@ -66,7 +71,7 @@ define( 'NONCE_SALT', 'NMqc8sd9ikHuoFzeXeD04K8d8XsGtRdRwA4FSIk/EQLT1HsgVzuEVFh+m
 
 $table_prefix = 'wpphpunittests_';   // Only numbers, letters, and underscores please!
 
-define( 'WP_TESTS_DOMAIN', 'localhost/wordpress' );
+define( 'WP_TESTS_DOMAIN', 'localhost' );
 define( 'WP_TESTS_EMAIL', 'admin@example.org' );
 define( 'WP_TESTS_TITLE', 'Test Blog' );
 
