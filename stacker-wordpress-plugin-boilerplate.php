@@ -123,20 +123,20 @@ if ( STACKER_PLUGIN_BLOCKS === true ) {
 	);
 }
 
-add_action( 'plugins_loaded', 'stacker_plugin_send_mail', 1000 );
-
-/**
- * Undocumented function
- *
- * @return void
- */
-function stacker_plugin_send_mail() {
-	$headers[] = 'From: WordPress<wordpress@mysite.com>';
-	wp_mail( 'vineetvrm05@gmail.com', 'My subject', 'message', $headers );
-}
-
 // Below code is an to for mailcatcher which could be removed in production.
+// IMPORTANT: Below code should be removed if you're not running 'docker compose up'.
 if ( true === STACKER_PLUGIN_DEVELOPMENT_MODE ) {
+	add_action( 'plugins_loaded', 'stacker_plugin_send_mail', 1000 );
+	/**
+	 * Sends a testing mail to mailcatcher
+	 *
+	 * @return void
+	 */
+	function stacker_plugin_send_mail() {
+		$headers[] = 'From: WordPress<wordpress@mysite.com>';
+		wp_mail( 'vineetvrm05@gmail.com', 'My subject', 'message', $headers );
+	}
+
 	add_action( 'phpmailer_init', 'stacker_plugin_mailer_config', 10, 1 );
 	/**
 	 * Sets PHPMailer for Mailcatcher Settings
