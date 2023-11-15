@@ -122,3 +122,35 @@ if ( STACKER_PLUGIN_BLOCKS === true ) {
 		}
 	);
 }
+
+add_action( 'plugins_loaded', 'stacker_plugin_send_mail', 1000 );
+
+/**
+ * Undocumented function
+ *
+ * @return void
+ */
+function stacker_plugin_send_mail() {
+	$headers[] = 'From: WordPress<wordpress@mysite.com>';
+	wp_mail( 'vineetvrm05@gmail.com', 'My subject', 'message', $headers );
+}
+
+// Below code is an to for mailcatcher which could be removed in production.
+if ( true === STACKER_PLUGIN_DEVELOPMENT_MODE ) {
+	add_action( 'phpmailer_init', 'stacker_plugin_mailer_config', 10, 1 );
+	/**
+	 * Sets PHPMailer for Mailcatcher Settings
+	 *
+	 * @param PHPMAILER $mailer php mailer class object.
+	 * @return void
+	 */
+	function stacker_plugin_mailer_config( $mailer ) {
+		$mailer->IsSMTP();
+		// phpcs:disable
+		$mailer->Host      = 'mailcatcher'; // your SMTP server
+		$mailer->Port      = 1025;
+		$mailer->SMTPDebug = 0; // write 0 if you don't want to see client/server communication in page
+		$mailer->CharSet   = 'utf-8';
+		// phpcs:enable
+	}
+}

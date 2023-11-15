@@ -6,17 +6,20 @@ services:
     image: wordpress
     restart: always
     ports:
-      - 80:80
+      - 8080:80
     environment:
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_USER: user1
       WORDPRESS_DB_PASSWORD: pass1
       WORDPRESS_DB_NAME: wordpress
-      WORDPRESS_DEBUG: true
+      WORDPRESS_DEBUG: 1
     volumes:
       - wordpress:/var/www/html
       - .:/var/www/html/wp-content/plugins/stacker-boilerplate
       - ./docker-configs/php-file-size.ini:/usr/local/etc/php/conf.d/php-file-size.ini
+    networks:
+      stacker-plugin:
+
 
   db:
     image: mysql:5.7
@@ -31,14 +34,34 @@ services:
       - 3308:3306
     volumes:
       - db:/var/lib/mysql
+    networks:
+      stacker-plugin:
+
 
   adminer:
     image: adminer
     restart: always
     ports:
       - 8082:8080
+    networks:
+      stacker-plugin:
+
+
+  mailcatcher:
+    image: dockage/mailcatcher
+    restart: always
+    ports:
+      - 1080:1080
+      - 1025:1025
+    networks:
+      stacker-plugin:
+
 
 volumes:
   wordpress:
   db:
   db2:
+
+
+networks:
+  stacker-plugin:

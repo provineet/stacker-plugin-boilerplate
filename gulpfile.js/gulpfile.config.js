@@ -61,6 +61,8 @@ module.exports = {
 		'./php-stubs/',
 		'./phpunit.xml.dist',
 		'./tests/**/**',
+		'./docker-configs/',
+		'docker-compose.yaml',
 	],
 	devDistIgnore: [
 		'./node_modules/**',
