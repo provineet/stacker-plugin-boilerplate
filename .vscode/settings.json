@@ -3,36 +3,12 @@
 	"[php]": {
 		"editor.formatOnSave": false
 	},
-	//   "[css]": {
-	//     "editor.formatOnSave": false
-	//   },
 	"phpcbf.enable": true,
 	"phpcs.enable": true,
 	"phpcs.executablePath": "./vendor/bin/phpcs",
 	"phpcbf.executablePath": "./vendor/bin/phpcbf",
 	"phpcbf.standard": "WordPress",
 	"phpcs.standard": "WordPress",
-	"phpfmt.enable_auto_align": true,
-	"phpfmt.indent_with_space": false,
-	"phpfmt.passes": [
-		"AlignPHPCode",
-		"LongArray",
-		"SpaceAroundParentheses",
-		"MergeElseIf",
-		"PrettyPrintDocBlocks",
-		"GeneratePHPDoc",
-		"ConvertOpenTagWithEcho",
-		"AutoSemicolon",
-		"YodaComparisons",
-		"StripExtraCommaInArray"
-	],
-	"beautify.options": {
-		"end_with_newline": true,
-		"space_in_empty_paren": true,
-		"space_after_anon_function": true,
-		"space_before_conditional": true
-	},
-	"prettier.useEditorConfig": false,
 	"intelephense.stubs": [
 		"apache",
 		"bcmath",
