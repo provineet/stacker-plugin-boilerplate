@@ -82,7 +82,6 @@ if ( is_readable( STACKER_PLUGIN_PATH . '/inc/class-loader.php' ) ) {
 	\STACKER_PLUGIN\Loader::instance();
 }
 
-
 /**
  * ******************************************************************************************
  * If your plugin isn't registering custom gutenberg blocks.
@@ -123,8 +122,9 @@ if ( STACKER_PLUGIN_BLOCKS === true ) {
 	);
 }
 
-// Below code is an to for mailcatcher which could be removed in production.
+// Below code adds mailcatcher for docker compose.
 // IMPORTANT: Below code should be removed if you're not running 'docker compose up'.
+// Below code is an to for mailcatcher container.
 if ( true === STACKER_PLUGIN_DEVELOPMENT_MODE ) {
 	add_action( 'plugins_loaded', 'stacker_plugin_send_mail', 1000 );
 	/**

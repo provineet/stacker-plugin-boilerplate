@@ -1,17 +1,32 @@
-FROM wordpress
+FROM wordpress:6.3.1-php8.2-apache
 
 # Install packages under Debian
-RUN apt-get update
+RUN apt-get update && \
+    apt-get -y install git && \
+    apt-get -y install iputils-ping
 
-# Install Postfix (replace wpdiaries.com with your own domain name)
-RUN ["/bin/bash", "-c", "debconf-set-selections <<< \"postfix postfix/mailname string 172.20.0.1\""]
-RUN ["/bin/bash", "-c", "debconf-set-selections <<< \"postfix postfix/main_mailer_type string 'Internet Site'\""]
-RUN apt-get install --assume-yes postfix
+# Install XDebug from source as described here:
+# https://xdebug.org/docs/install
+# Available branches of XDebug could be seen here:
+# https://github.com/xdebug/xdebug/branches
+RUN cd /tmp && \
+    git clone https://github.com/xdebug/xdebug.git && \
+    cd xdebug && \
+    git checkout xdebug_3_2 && \
+    phpize && \
+    ./configure --enable-xdebug && \
+    make && \
+    make install && \
+    rm -rf /tmp/xdebug
 
-# Uncomment the following line if you need inter-container communication on port 25
-EXPOSE 25
+# Copy xdebug.ini to /usr/local/etc/php/conf.d/
+COPY docker-configs/xdebug.ini /usr/local/etc/php/conf.d/
 
-COPY entry.sh /
-RUN chmod +x /entry.sh
+# Copy php-file-size.ini to /usr/local/etc/php/conf.d/
+COPY docker-configs/php-file-size.ini /usr/local/etc/php/conf.d/
 
-ENTRYPOINT ["/entry.sh"]
+# Since this Dockerfile extends the official Docker image `wordpress`,
+# and since `wordpress`, in turn, extends the official Docker image `php`,
+# the helper script docker-php-ext-enable (defined for image `php`)
+# works here, and we can use it to enable xdebug:
+RUN docker-php-ext-enable xdebug

@@ -1,34 +1,39 @@
 {
-	// Use IntelliSense to learn about possible attributes.
-	// Hover to view descriptions of existing attributes.
-	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-	"version": "0.2.0",
-	"configurations": [
-		{
-			"name": "Listen for XDebug",
-			"type": "php",
-			"request": "launch",
-			"port": 9002,
-			"pathMappings": {
-				"/app/public/wp-content/themes/foodhub": "${workspaceRoot}"
-			},
-			"ignore": [
-				"**/vendor/**/*.php",
-				"**/wp-includes/**/*.php",
-				"**/wp-admin /**/*.php"
-			],
-			"xdebugSettings": {
-				"max_children": 60,
-				"max_data": 60
-			}
-		},
-		{
-			"name": "Launch currently open script",
-			"type": "php",
-			"request": "launch",
-			"program": "${file}",
-			"cwd": "${fileDirname}",
-			"port": 9002
-		}
-	]
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Listen for XDebug",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            // Use hostname when running via Docker Compose command, remove it for localwp.
+            "hostname": "localhost",
+            "ignore": [
+                "**/vendor/**/*.php",
+                "**/wp-includes/**/*.php",
+                "**/wp-admin /**/*.php"
+            ],
+            // Use pathMappings when running via Docker Compose command, remove it for localwp.
+            "pathMappings": {
+                "/var/www/html/wp-content/plugins/stacker-boilerplate": "${workspaceRoot}",
+            },
+            "xdebugSettings": {
+                "max_children": 128,
+                "max_data": 1024,
+                "max_depth": 3,
+                "show_hidden": 1
+            }
+        },
+        {
+            "name": "Launch currently open script",
+            "type": "php",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${fileDirname}",
+            "port": 9003
+        }
+    ]
 }
