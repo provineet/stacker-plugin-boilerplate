@@ -10,7 +10,7 @@
             "request": "launch",
             "port": 9003,
             // Use hostname when running via Docker Compose command, remove it for localwp.
-            "hostname": "localhost",
+            "hostname": "127.0.0.1",
             "ignore": [
                 "**/vendor/**/*.php",
                 "**/wp-includes/**/*.php",

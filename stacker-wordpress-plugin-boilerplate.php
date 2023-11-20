@@ -48,6 +48,8 @@ along with Stacker. If not, see https://www.gnu.org/licenses/old-licenses/gpl-2.
 // Set true if our plugin registers custom gutenbergs blocks.
 ( defined( 'STACKER_PLUGIN_BLOCKS' ) ) || define( 'STACKER_PLUGIN_BLOCKS', true );
 
+xdebug_info();
+
 /**
  * Plugin activation callback
  *
