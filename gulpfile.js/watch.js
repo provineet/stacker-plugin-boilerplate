@@ -1,4 +1,4 @@
-const { PATHS, watchFiles } = require( './gulpfile.config' );
+const { PATHS, watchFiles, SUPPORTS } = require( './gulpfile.config' );
 
 const { watch: gulpWatch, series } = require( 'gulp' );
 
@@ -11,14 +11,18 @@ const { copyimg, copyfonts } = require( './copyassets' );
 function watchSCSS() {
 	// Watches for SCSS file changes
 	if ( watchFiles.scss === true ) {
-		gulpWatch(
-			PATHS.blocks + '/**/style.scss',
-			series( blocksStyles, reloadBrowser )
-		);
-		gulpWatch(
-			PATHS.blocks + '/**/editor.scss',
-			series( blocksEditorStyles, reloadBrowser )
-		);
+		// only watch blocks files if support is enabled.
+		if ( SUPPORTS.includes( 'blocks' ) ) {
+			gulpWatch(
+				PATHS.blocks + '/**/style.scss',
+				series( blocksStyles, reloadBrowser )
+			);
+			gulpWatch(
+				PATHS.blocks + '/**/editor.scss',
+				series( blocksEditorStyles, reloadBrowser )
+			);
+		}
+
 		gulpWatch(
 			PATHS.scss + '/**/*.scss',
 			series( pluginStyles, reloadBrowser )
@@ -66,7 +70,10 @@ function watchPHP() {
 function watch() {
 	browsersync();
 	watchSCSS();
-	watchJs();
+	// enabled hot-reloading for Blocks JS only when support is enabled.
+	if ( SUPPORTS.includes( 'blocks' ) ) {
+		watchJs();
+	}
 	watchFonts();
 	watchImg();
 	watchPHP();

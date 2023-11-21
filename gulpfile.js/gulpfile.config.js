@@ -4,7 +4,7 @@ module.exports = {
 	// compress CSS & Js files?
 	COMPRESSION: true,
 	// "concat | webpack"
-	JSBUILD: 'concat',
+	SUPPORTS: [ 'blocks' ],
 	browserSyncOptions: {
 		// localhost url to proxy
 		port: 10018,

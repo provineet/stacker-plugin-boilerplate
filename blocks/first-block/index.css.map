@@ -1,0 +1,1 @@
+{"version":3,"file":"first-block/index.css","mappings":";;;AAAA;EACC;AACD,C","sources":["webpack://stacker-plugin-boilerplate/./src/blocks/first-block/editor.scss"],"sourcesContent":["body {\n\tbackground-color: #fff;\n}\n"],"names":[],"sourceRoot":""}
