@@ -1,4 +1,4 @@
-FROM wordpress
+FROM wordpress:6.4.1-php8.2-apache
 
 # Install packages under Debian
 RUN apt-get update && \
