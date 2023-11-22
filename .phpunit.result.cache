@@ -1,1 +1,1 @@
-{"version":1,"defects":{"SampleTest::test_sample":3},"times":{"SampleTest::test_sample":0.002}}
+{"version":1,"defects":[],"times":{"SampleTest::test_sample":0.003}}
