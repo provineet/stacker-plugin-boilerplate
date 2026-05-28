@@ -10,11 +10,17 @@
  * "localhost:<port>" shown in the site's dashboard.
  */
 module.exports = {
-	proxy: 'localhost:10018',
+	proxy: 'localhost:10008',
 	notify: true,
 	open: false,
 	ui: false,
 	ghostMode: false,
+	// Don't inject the live-reload snippet into wp-admin: it breaks the block
+	// editor. Admin pages still load through the proxy, just without auto-reload
+	// (use the front end for live reload; wp-scripts rebuilds blocks on save).
+	snippetOptions: {
+		blacklist: [ '/wp-admin/**' ],
+	},
 	files: [ 'blocks/**/*', 'assets/**/*', '**/*.php' ],
 	watchOptions: {
 		ignored: [ 'node_modules/**', 'vendor/**', 'wordpress/**' ],

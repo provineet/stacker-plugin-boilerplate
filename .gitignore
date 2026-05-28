@@ -7,4 +7,5 @@ composer.lock
 /dist/
 /dev-dist/
 *.zip
+*.map
 .claude/
