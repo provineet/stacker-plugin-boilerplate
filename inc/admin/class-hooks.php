@@ -14,7 +14,7 @@ namespace STACKER_PLUGIN\ADMIN;
 class Hooks {
 
 	/**
-	 * Undocumented function
+	 * Constructor.
 	 */
 	public function __construct() {
 
@@ -23,27 +23,17 @@ class Hooks {
 	}
 
 	/**
-	 * Undocumented function
+	 * Register admin-side hooks.
+	 *
+	 * Block styles are loaded per block (and only when a block is present on
+	 * the page) by WordPress from each block's block.json `style`/`editorStyle`
+	 * entries, so no global stylesheet is enqueued here. Add plugin-wide admin
+	 * hooks below.
 	 *
 	 * @return void
 	 */
 	public function register_actions() {
-		/**
-		 * Register and enqueue common blocks styles in editor and frontend both.
-		 * Common blocks styles are the common styles that are shared by all the blocks.
-		 */
-		add_action( 'enqueue_block_assets', array( $this, 'stacker_enqueue_blocks_styles' ) );
-	}
-
-	/**
-	 * Undocumented function
-	 *
-	 * @return void
-	 */
-	public function stacker_enqueue_blocks_styles() {
-		if ( is_admin() ) {
-			wp_enqueue_style( 'stacker-blocks-editor', STACKER_PLUGIN_ASSETS . 'css/editor_blocks.css', array(), filemtime( STACKER_PLUGIN_PATH . 'assets/css/editor_blocks.css' ) );
-		}
-		wp_enqueue_style( 'stacker-blocks-styles', STACKER_PLUGIN_ASSETS . 'css/frontend_blocks.css', array(), filemtime( STACKER_PLUGIN_PATH . 'assets/css/frontend_blocks.css' ) );
+		// Example: enqueue the plugin's compiled admin assets.
+		// add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) ).
 	}
 }

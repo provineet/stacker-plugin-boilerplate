@@ -7,8 +7,8 @@
  * Plugin URI:        https://blogohblog.com/stacker-wordpress-plugin-boilerplate
  * Description:       A modern WordPress Plugin Development boilerplate for your next awesome project.
  * Version:           1.0.0
- * Requires at least: 5.2
- * Requires PHP:      7.2
+ * Requires at least: 7.0
+ * Requires PHP:      8.1
  * Author:            Vineet Verma
  * Author URI:        https://blogohblog.com
  * Text Domain:       stacker-boilerplate
@@ -122,21 +122,9 @@ if ( STACKER_PLUGIN_BLOCKS === true ) {
 	);
 }
 
-// Below code adds mailcatcher for docker compose.
+// Below code routes outgoing mail to the Mailcatcher container for local dev.
 // IMPORTANT: Below code should be removed if you're not running 'docker compose up'.
-// Below code is an to for mailcatcher container.
 if ( true === STACKER_PLUGIN_DEVELOPMENT_MODE ) {
-	add_action( 'plugins_loaded', 'stacker_plugin_send_mail', 1000 );
-	/**
-	 * Sends a testing mail to mailcatcher
-	 *
-	 * @return void
-	 */
-	function stacker_plugin_send_mail() {
-		$headers[] = 'From: WordPress<wordpress@mysite.com>';
-		wp_mail( 'vineetvrm05@gmail.com', 'My subject', 'message', $headers );
-	}
-
 	add_action( 'phpmailer_init', 'stacker_plugin_mailer_config', 10, 1 );
 	/**
 	 * Sets PHPMailer for Mailcatcher Settings
