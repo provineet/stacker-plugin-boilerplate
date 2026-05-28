@@ -19,7 +19,7 @@
 		"start:assets": "wp-scripts start --config webpack.assets.js",
 		"watch:sync": "browser-sync start --config bs-config.js",
 		"start": "npm run clean:build && concurrently \"npm:start:blocks\" \"npm:start:assets\" \"npm:watch:sync\"",
-		"format": "wp-scripts format && wp-scripts lint-style \"src/**/*.scss\" --fix",
+		"format": "wp-scripts format \"src/**/*.{js,jsx}\" && wp-scripts lint-style \"src/**/*.scss\" --fix",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
 		"lint:js": "wp-scripts lint-js",
 		"plugin-zip": "wp-scripts plugin-zip",
