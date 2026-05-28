@@ -6,19 +6,25 @@
  * @since 1.0
  */
 
+declare(strict_types=1);
+
 namespace STACKER_PLUGIN\ADMIN;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
- * Undocumented class
+ * Registers all admin-side WordPress hooks for the plugin.
  */
-class Hooks {
+final class Hooks {
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 
-		// registers admin actions.
+		// Registers admin actions.
 		$this->register_actions();
 	}
 
@@ -32,7 +38,7 @@ class Hooks {
 	 *
 	 * @return void
 	 */
-	public function register_actions() {
+	public function register_actions(): void {
 		// Example: enqueue the plugin's compiled admin assets.
 		// add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) ).
 	}

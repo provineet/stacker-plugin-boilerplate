@@ -6,6 +6,8 @@
  * @since 1.0
  */
 
+declare(strict_types=1);
+
 namespace STACKER_PLUGIN;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,29 +15,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Loader Class
+ * Bootstraps the plugin: registers the autoloader, loads helper functions and
+ * wires up the admin/frontend classes.
  */
-class Loader {
+final class Loader {
 
 	/**
 	 * Static Instance Holder
 	 *
-	 * @var Loader
+	 * @var Loader|null
 	 */
-	public static $instance = null;
+	public static ?Loader $instance = null;
 
 	/**
 	 * Constructor
 	 */
 	private function __construct() {
 
-		// registers an autoloader for classes.
+		// Registers an autoloader for classes.
 		$this->register_classes_autoloader();
 
-		// loads all the files within 0 depth of inc folder.
+		// Loads all the files within 0 depth of inc folder.
 		$this->include_functions_files();
 
-		// bootstraping our theme.
+		// Bootstrapping our plugin.
 		$this->bootstrap_plugin();
 	}
 
@@ -50,12 +53,8 @@ class Loader {
 	 *
 	 * @return Loader An instance of our class.
 	 */
-	public static function instance() {
-		if ( is_null( self::$instance ) ) {
-			self::$instance = new self();
-		}
-
-		return self::$instance;
+	public static function instance(): Loader {
+		return self::$instance ??= new self();
 	}
 
 	/**
@@ -66,8 +65,8 @@ class Loader {
 	 * @since 1.0.0
 	 * @access private
 	 */
-	private function register_classes_autoloader() {
-		require_once STACKER_PLUGIN_PATH . '/inc/class-autoloader.php';
+	private function register_classes_autoloader(): void {
+		require_once STACKER_PLUGIN_PATH . 'inc/class-autoloader.php';
 		Autoloader::run();
 	}
 
@@ -79,24 +78,32 @@ class Loader {
 	 * @since 1.0.0
 	 * @access private
 	 */
-	private function include_functions_files() {
+	private function include_functions_files(): void {
 
-		$files = glob( STACKER_PLUGIN_PATH . '/inc/helpers/*-functions.php' );
+		$files = glob( STACKER_PLUGIN_PATH . 'inc/helpers/*-functions.php' );
+		if ( false === $files ) {
+			return;
+		}
+
 		foreach ( $files as $file ) {
 			require_once $file;
 		}
 	}
 
 	/**
-	 * Bootraps our theme
+	 * Bootstraps our plugin.
 	 *
-	 * Creating instances of classes and run functions required to setup our theme
+	 * Creates instances of the classes required to set up the plugin. Admin-only
+	 * code stays behind is_admin() so it never runs on the frontend.
 	 *
 	 * @return void
 	 */
-	private function bootstrap_plugin() {
-		// bootstrapping admin class.
-		$admin = new \STACKER_PLUGIN\ADMIN\Admin();
+	private function bootstrap_plugin(): void {
+		if ( is_admin() ) {
+			new ADMIN\Admin();
+		} else {
+			new Frontend\Frontend();
+		}
 	}
 
 	/**
