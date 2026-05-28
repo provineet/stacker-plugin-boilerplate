@@ -9,7 +9,8 @@ for asset building and PHPUnit for testing.
 - PHP **8.1+** (CLI) with the `mysqli` extension
 - Composer
 - Node.js + npm (for asset builds)
-- Docker (optional, provides the test/dev database)
+- Docker + Docker Compose **v2** (optional — provides the full dev stack and the
+  test database)
 
 ## Install
 
@@ -17,6 +18,62 @@ for asset building and PHPUnit for testing.
 composer install
 npm install
 ```
+
+## Development environment (Docker)
+
+The bundled `docker-compose.yaml` spins up a complete, throwaway WordPress
+environment with this plugin already mounted. It is built from `Dockerfile`
+(latest WordPress on PHP 8.3) with Xdebug and a mail catcher pre-wired.
+
+```bash
+docker compose up -d --build      # build + start the whole stack
+docker compose up -d db           # or just the DB (enough to run tests)
+docker compose logs -f wordpress  # tail logs
+docker compose down               # stop (keeps data)
+docker compose down -v            # stop AND wipe the WP install + DB volumes
+```
+
+### Services & ports
+
+| Service     | URL / host                | Purpose                                            |
+| ----------- | ------------------------- | -------------------------------------------------- |
+| `wordpress` | http://localhost:8080     | WordPress; this plugin is bind-mounted (live edits)|
+| `db`        | `127.0.0.1:3308`          | MariaDB — app DB **and** the PHPUnit `wptests` DB  |
+| `adminer`   | http://localhost:8082     | Database GUI                                        |
+| `mailpit`   | http://localhost:8025     | Catches all outgoing mail (SMTP on `1025`)         |
+
+On first run, open http://localhost:8080 and complete the WordPress install,
+then activate the plugin from **Plugins** in wp-admin. Your code edits are live
+(bind-mounted); `WP_DEBUG` + `WP_DEBUG_LOG` are on, logging to
+`wp-content/debug.log` inside the container.
+
+> **Picking up a newer base image:** the WordPress install lives in a named
+> volume, so a plain `up` keeps the old version. Run `docker compose down -v`
+> then `docker compose up -d --build` to recreate it. This wipes the dev DB and
+> install — your bind-mounted plugin code is untouched.
+
+### Xdebug (step debugging)
+
+Xdebug 3 is enabled in `debug,develop` mode on port **9003**, IDE key `VSCODE`
+(see `docker-configs/xdebug.ini`). The compose file maps
+`host.docker.internal:host-gateway` so the container can reach your IDE on
+**every OS** — required on Linux/WSL2, and a harmless no-op on Docker Desktop
+for Mac/Windows. Point your editor's debug listener at port 9003 and set a
+path mapping from the project root to
+`/var/www/html/wp-content/plugins/stacker-boilerplate`.
+
+### Cross-platform notes
+
+The stack is designed to run unmodified on **macOS (Intel & Apple Silicon),
+Windows, Linux, and WSL2**:
+
+- All images are multi-arch, so they run natively on Apple Silicon (no
+  emulation). Mailpit replaces the older amd64-only mailcatcher for this reason.
+- `.gitattributes` forces **LF** line endings on files that run inside the Linux
+  container (`*.php`, `*.ini`, `*.sh`, `*.sql`, `Dockerfile`), so Windows
+  checkouts don't ship CRLF that would break PHP ini parsing or shell scripts.
+- Need to pin a specific WordPress version for reproducible builds? Edit the
+  `FROM` line in `Dockerfile` (e.g. `wordpress:6.8-php8.3-apache`).
 
 ## Running tests
 
