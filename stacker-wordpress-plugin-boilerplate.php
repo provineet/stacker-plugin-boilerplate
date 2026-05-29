@@ -18,7 +18,7 @@
  * @package           Stacker
  *
  * @author            Vineet Verma
- * @copyright         2026 Vineet Verma | BlogOhBlog.com
+ * @copyright         2026 Vineet Verma | https://blogohblog.com
  * @license           GPL-2.0-or-later
  */
 
