@@ -4,22 +4,22 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Stacker Boilerplate Plugin
- * Plugin URI:        https://blogohblog.com/stacker-wordpress-plugin-boilerplate
+ * Plugin URI:        https://blogohblog.com
  * Description:       A modern WordPress Plugin Development boilerplate for your next awesome project.
  * Version:           1.0.0
- * Requires at least: 7.0
+ * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            Vineet Verma
  * Author URI:        https://blogohblog.com
  * Text Domain:       stacker-boilerplate
- * License:           GPL v3 or later
- * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
+ * License:           GPL-2.0-or-later
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.html
  *
  * @package           Stacker
  *
  * @author            Vineet Verma
  * @copyright         2026 Vineet Verma | BlogOhBlog.com
- * @license           GPL-3.0-or-later
+ * @license           GPL-2.0-or-later
  */
 
 /*
