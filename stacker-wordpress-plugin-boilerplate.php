@@ -11,11 +11,11 @@
  * Requires PHP:      8.1
  * Author:            Vineet Verma
  * Author URI:        https://blogohblog.com
- * Text Domain:       stacker-boilerplate
+ * Text Domain:       stacker-plugin-boilerplate
  * License:           GPL-2.0-or-later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package           Stacker
+ * @package           Stacker Main
  *
  * @author            Vineet Verma
  * @copyright         2026 Vineet Verma | https://blogohblog.com
@@ -56,7 +56,7 @@ defined( 'STACKER_PLUGIN_DEVELOPMENT_MODE' ) || define(
 );
 
 // Our plugin constants.
-defined( 'STACKER_PLUGIN_NAME' ) || define( 'STACKER_PLUGIN_NAME', 'Stacker Plugin Boilerplate' );
+defined( 'STACKER_PLUGIN_NAME' ) || define( 'STACKER_PLUGIN_NAME', 'Stacker Boilerplate Plugin' );
 defined( 'STACKER_PLUGIN_VERSION' ) || define( 'STACKER_PLUGIN_VERSION', '1.0.0' );
 defined( 'STACKER_PLUGIN_SLUG' ) || define( 'STACKER_PLUGIN_SLUG', 'stacker-plugin-boilerplate' );
 defined( 'STACKER_PLUGIN_PATH' ) || define( 'STACKER_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
@@ -146,7 +146,7 @@ if ( true === STACKER_PLUGIN_BLOCKS ) {
 		static function ( array $categories ): array {
 			$categories[] = array(
 				'slug'  => 'stacker-boilerplate-category',
-				'title' => __( 'Stacker Blocks', 'stacker-boilerplate' ),
+				'title' => __( 'Stacker Blocks', 'stacker-plugin-boilerplate' ),
 			);
 
 			return $categories;

@@ -1,7 +1,7 @@
 {
 	"name": "stacker-plugin-boilerplate",
 	"version": "1.0.0",
-	"description": "A modern WordPress plugin development boilerplate for your next awesome project.",
+	"description": "A modern WordPress Plugin Development boilerplate for your next awesome project.",
 	"main": "index.js",
 	"files": [
 		"stacker-wordpress-plugin-boilerplate.php",
@@ -33,19 +33,11 @@
 		"devdist": "node bin/make-dev-archive.js"
 	},
 	"keywords": [
-		"WordPress",
-		"Plugin",
-		"Boiletplate",
-		"Stacker",
-		"WordPress",
-		"Plugin",
-		"Plugin",
-		"Boilerplate",
-		"Plugin",
-		"development"
+		"WordPress Plugin",
+		"Stacker Boilerplate Plugin"
 	],
 	"author": "Vineet Verma",
-	"license": "GPL-3.0-only",
+	"license": "GPL-2.0-or-later",
 	"prettier": "@wordpress/prettier-config",
 	"stylelint": {
 		"extends": "@wordpress/stylelint-config/scss"

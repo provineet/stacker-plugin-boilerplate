@@ -2,7 +2,7 @@
 	"name": "vineet/stacker-plugin-boilerplate",
 	"description": "A modern WordPress Plugin Development boilerplate for your next awesome project.",
 	"type": "project",
-	"license": "GPL-3.0-only",
+	"license": "GPL-2.0-or-later",
 	"autoload": {
 		"psr-4": {
 			"STACKER_PLUGIN\\": "inc/"
@@ -11,7 +11,7 @@
 	"authors": [
 		{
 			"name": "Vineet Verma",
-			"email": "vineetvrm05@gmail.com"
+			"email": "vineet@blogohblog.com"
 		}
 	],
 	"require": {

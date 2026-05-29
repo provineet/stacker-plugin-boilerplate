@@ -2,7 +2,7 @@
 /**
  * Settings page (admin UI) class
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  */
 
@@ -74,8 +74,8 @@ final class Settings_Page {
 	 */
 	public function register_menu(): void {
 		$this->hook_suffix = (string) add_menu_page(
-			__( 'Stacker', 'stacker-boilerplate' ),
-			__( 'Stacker', 'stacker-boilerplate' ),
+			__( 'Stacker', 'stacker-plugin-boilerplate' ),
+			__( 'Stacker', 'stacker-plugin-boilerplate' ),
 			'manage_options',
 			self::MENU_SLUG,
 			array( $this, 'render_page' ),
@@ -84,8 +84,8 @@ final class Settings_Page {
 
 		add_submenu_page(
 			self::MENU_SLUG,
-			__( 'Settings', 'stacker-boilerplate' ),
-			__( 'Settings', 'stacker-boilerplate' ),
+			__( 'Settings', 'stacker-plugin-boilerplate' ),
+			__( 'Settings', 'stacker-plugin-boilerplate' ),
 			'manage_options',
 			self::MENU_SLUG,
 			array( $this, 'render_page' )

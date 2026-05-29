@@ -5,7 +5,7 @@
  * Outputs the initial markup plus the Interactivity API directives. The actual
  * behaviour lives in view.js, which WordPress loads as a script module on demand.
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  *
  * @var array    $attributes Block attributes.

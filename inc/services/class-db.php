@@ -2,7 +2,7 @@
 /**
  * Database service
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  */
 

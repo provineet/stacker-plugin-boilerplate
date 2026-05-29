@@ -43,7 +43,7 @@
 		<properties>
 			<!-- Value: replace the text domain used. Add one <element> per domain. -->
 			<property name="text_domain" type="array">
-				<element value="stacker-boilerplate"/>
+				<element value="stacker-plugin-boilerplate"/>
 			</property>
 		</properties>
 	</rule>

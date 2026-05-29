@@ -183,7 +183,7 @@ A minimal test for one of the plugin's own functions:
 ```php
 <?php
 /**
- * @package Stacker_Boilerplate
+ * @package Stacker Main_Boilerplate
  */
 class SettingsTest extends WP_UnitTestCase {
 

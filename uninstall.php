@@ -6,7 +6,7 @@
  * scheduled events, post meta, etc. It runs only on deletion, never on
  * deactivation, so it is the only safe place to destroy user data.
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  */
 

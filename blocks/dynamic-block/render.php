@@ -5,7 +5,7 @@
  * This file runs on every front-end request, so its output always reflects live
  * data. WordPress exposes the following variables to the render template.
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  *
  * @var array    $attributes Block attributes.

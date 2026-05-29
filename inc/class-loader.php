@@ -2,7 +2,7 @@
 /**
  * Loader Class
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  */
 
@@ -120,7 +120,7 @@ final class Loader {
 	 */
 	public function __clone() {
 		// Cloning instances of the class is forbidden.
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-boilerplate' ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-plugin-boilerplate' ), '1.0.0' );
 	}
 
 	/**
@@ -133,6 +133,6 @@ final class Loader {
 	 */
 	public function __wakeup() {
 		// Unserializing instances of the class is forbidden.
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-boilerplate' ), '1.0.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Something went wrong.', 'stacker-plugin-boilerplate' ), '1.0.0' );
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Plugin's helpers functions
  *
- * @package Stacker
+ * @package Stacker Main
  * @since 1.0
  */
 

@@ -49,29 +49,29 @@ const DEFAULTS = {
 const SECTIONS = [
 	{
 		name: 'general',
-		title: __( 'General', 'stacker-boilerplate' ),
+		title: __('General', 'stacker-plugin-boilerplate'),
 		fields: [
 			{
 				key: 'api_key',
 				type: 'text',
-				label: __( 'API Key', 'stacker-boilerplate' ),
+				label: __('API Key', 'stacker-plugin-boilerplate'),
 			},
 			{
 				key: 'enable_feature',
 				type: 'toggle',
-				label: __( 'Enable feature', 'stacker-boilerplate' ),
+				label: __('Enable feature', 'stacker-plugin-boilerplate'),
 			},
 			{
 				key: 'mode',
 				type: 'select',
-				label: __( 'Mode', 'stacker-boilerplate' ),
+				label: __('Mode', 'stacker-plugin-boilerplate'),
 				options: [
 					{
-						label: __( 'Simple', 'stacker-boilerplate' ),
+						label: __('Simple', 'stacker-plugin-boilerplate'),
 						value: 'simple',
 					},
 					{
-						label: __( 'Advanced', 'stacker-boilerplate' ),
+						label: __('Advanced', 'stacker-plugin-boilerplate'),
 						value: 'advanced',
 					},
 				],
@@ -79,40 +79,40 @@ const SECTIONS = [
 			{
 				key: 'accent_color',
 				type: 'color',
-				label: __( 'Accent color', 'stacker-boilerplate' ),
+				label: __('Accent color', 'stacker-plugin-boilerplate'),
 			},
 		],
 	},
 	{
 		name: 'advanced',
-		title: __( 'Advanced', 'stacker-boilerplate' ),
+		title: __('Advanced', 'stacker-plugin-boilerplate'),
 		fields: [
 			{
 				key: 'cache_ttl',
 				type: 'number',
-				label: __( 'Cache TTL (seconds)', 'stacker-boilerplate' ),
+				label: __('Cache TTL (seconds)', 'stacker-plugin-boilerplate'),
 			},
 			{
 				key: 'items_per_page',
 				type: 'range',
-				label: __( 'Items per page', 'stacker-boilerplate' ),
+				label: __('Items per page', 'stacker-plugin-boilerplate'),
 				min: 1,
 				max: 100,
 			},
 			{
 				key: 'active_window',
 				type: 'daterange',
-				label: __( 'Active period', 'stacker-boilerplate' ),
+				label: __('Active period', 'stacker-plugin-boilerplate'),
 			},
 			{
 				key: 'logo_id',
 				type: 'media',
-				label: __( 'Logo', 'stacker-boilerplate' ),
+				label: __('Logo', 'stacker-plugin-boilerplate'),
 			},
 			{
 				key: 'custom_css',
 				type: 'textarea',
-				label: __( 'Custom CSS', 'stacker-boilerplate' ),
+				label: __('Custom CSS', 'stacker-plugin-boilerplate'),
 				rows: 8,
 			},
 		],
@@ -120,122 +120,122 @@ const SECTIONS = [
 ];
 
 function SettingsApp() {
-	const [ settings, setSettings ] = useState( DEFAULTS );
-	const [ loading, setLoading ] = useState( true );
-	const [ saving, setSaving ] = useState( false );
-	const [ notice, setNotice ] = useState( null );
+	const [settings, setSettings] = useState(DEFAULTS);
+	const [loading, setLoading] = useState(true);
+	const [saving, setSaving] = useState(false);
+	const [notice, setNotice] = useState(null);
 
 	// Load current values once on mount.
-	useEffect( () => {
-		apiFetch( { path: '/wp/v2/settings' } )
-			.then( ( response ) => {
-				setSettings( {
+	useEffect(() => {
+		apiFetch({ path: '/wp/v2/settings' })
+			.then((response) => {
+				setSettings({
 					...DEFAULTS,
-					...( response[ OPTION_KEY ] || {} ),
-				} );
-			} )
-			.catch( () => {
-				setNotice( {
+					...(response[OPTION_KEY] || {}),
+				});
+			})
+			.catch(() => {
+				setNotice({
 					status: 'error',
 					message: __(
 						'Failed to load settings.',
-						'stacker-boilerplate'
+						'stacker-plugin-boilerplate'
 					),
-				} );
-			} )
-			.finally( () => setLoading( false ) );
-	}, [] );
+				});
+			})
+			.finally(() => setLoading(false));
+	}, []);
 
 	// Update a single field in local state.
-	const update = ( key ) => ( value ) =>
-		setSettings( ( current ) => ( { ...current, [ key ]: value } ) );
+	const update = (key) => (value) =>
+		setSettings((current) => ({ ...current, [key]: value }));
 
 	const save = () => {
-		setSaving( true );
-		setNotice( null );
+		setSaving(true);
+		setNotice(null);
 
-		apiFetch( {
+		apiFetch({
 			path: '/wp/v2/settings',
 			method: 'POST',
-			data: { [ OPTION_KEY ]: settings },
-		} )
-			.then( ( response ) => {
-				setSettings( {
+			data: { [OPTION_KEY]: settings },
+		})
+			.then((response) => {
+				setSettings({
 					...DEFAULTS,
-					...( response[ OPTION_KEY ] || {} ),
-				} );
-				setNotice( {
+					...(response[OPTION_KEY] || {}),
+				});
+				setNotice({
 					status: 'success',
-					message: __( 'Settings saved.', 'stacker-boilerplate' ),
-				} );
-			} )
-			.catch( ( error ) => {
-				setNotice( {
+					message: __('Settings saved.', 'stacker-plugin-boilerplate'),
+				});
+			})
+			.catch((error) => {
+				setNotice({
 					status: 'error',
 					message:
 						error?.message ||
-						__( 'Failed to save settings.', 'stacker-boilerplate' ),
-				} );
-			} )
-			.finally( () => setSaving( false ) );
+						__('Failed to save settings.', 'stacker-plugin-boilerplate'),
+				});
+			})
+			.finally(() => setSaving(false));
 	};
 
-	if ( loading ) {
+	if (loading) {
 		return <Spinner />;
 	}
 
 	return (
 		<div className="stacker-settings">
-			<h1>{ __( 'Stacker Settings', 'stacker-boilerplate' ) }</h1>
+			<h1>{__('Stacker Settings', 'stacker-plugin-boilerplate')}</h1>
 
-			{ notice && (
+			{notice && (
 				<Notice
-					status={ notice.status }
-					onRemove={ () => setNotice( null ) }
+					status={notice.status}
+					onRemove={() => setNotice(null)}
 				>
-					{ notice.message }
+					{notice.message}
 				</Notice>
-			) }
+			)}
 
-			<TabPanel className="stacker-settings__tabs" tabs={ SECTIONS }>
-				{ ( tab ) => {
+			<TabPanel className="stacker-settings__tabs" tabs={SECTIONS}>
+				{(tab) => {
 					const section = SECTIONS.find(
-						( item ) => item.name === tab.name
+						(item) => item.name === tab.name
 					);
 
 					return (
 						<div className="stacker-settings__panel">
-							{ section.fields.map(
-								( { key, ...fieldProps } ) => (
-									<PanelRow key={ key }>
+							{section.fields.map(
+								({ key, ...fieldProps }) => (
+									<PanelRow key={key}>
 										<Field
-											{ ...fieldProps }
-											value={ settings[ key ] }
-											onChange={ update( key ) }
+											{...fieldProps}
+											value={settings[key]}
+											onChange={update(key)}
 										/>
 									</PanelRow>
 								)
-							) }
+							)}
 						</div>
 					);
-				} }
+				}}
 			</TabPanel>
 
 			<Button
 				variant="primary"
-				onClick={ save }
-				isBusy={ saving }
-				disabled={ saving }
+				onClick={save}
+				isBusy={saving}
+				disabled={saving}
 			>
-				{ __( 'Save settings', 'stacker-boilerplate' ) }
+				{__('Save settings', 'stacker-plugin-boilerplate')}
 			</Button>
 		</div>
 	);
 }
 
-domReady( () => {
-	const node = document.getElementById( 'stacker-settings-root' );
-	if ( node ) {
-		createRoot( node ).render( <SettingsApp /> );
+domReady(() => {
+	const node = document.getElementById('stacker-settings-root');
+	if (node) {
+		createRoot(node).render(<SettingsApp />);
 	}
-} );
+});
