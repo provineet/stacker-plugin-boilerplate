@@ -22,7 +22,11 @@ final class Admin {
 	/**
 	 * Constructor.
 	 *
-	 * @param Hooks $hooks Admin hooks handler.
+	 * @param Hooks         $hooks         Admin hooks handler.
+	 * @param Settings_Page $settings_page Settings page (admin menu + assets).
 	 */
-	public function __construct( private readonly Hooks $hooks = new Hooks() ) {}
+	public function __construct(
+		private readonly Hooks $hooks = new Hooks(),
+		private readonly Settings_Page $settings_page = new Settings_Page()
+	) {}
 }
