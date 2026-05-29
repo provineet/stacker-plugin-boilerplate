@@ -4,7 +4,7 @@ services:
             context: .
         restart: always
         ports:
-            - 8080:80
+            - 10008:80
         environment:
             WORDPRESS_DB_HOST: db
             WORDPRESS_DB_USER: wpuser
@@ -23,9 +23,12 @@ services:
         volumes:
             - wordpress:/var/www/html
             - .:/var/www/html/wp-content/plugins/stacker-boilerplate
+            # Dev-only must-use plugin: fixes the invalid "wordpress@localhost"
+            # From address that otherwise makes every wp_mail() fail. See the
+            # file header for the full explanation.
+            - ./docker-configs/mu-plugins/dev-mail.php:/var/www/html/wp-content/mu-plugins/dev-mail.php
         networks:
             stacker-plugin:
-
 
     db:
         image: mariadb:jammy
@@ -44,7 +47,6 @@ services:
         networks:
             stacker-plugin:
 
-
     adminer:
         image: adminer
         restart: always
@@ -52,7 +54,6 @@ services:
             - 8082:8080
         networks:
             stacker-plugin:
-
 
     # Catches all outgoing mail (PHP mail() is routed here via msmtp — see
     # docker-configs/sendmail.ini). Mailpit ships native amd64 AND arm64 images,
@@ -62,8 +63,8 @@ services:
         image: axllent/mailpit
         restart: always
         ports:
-            - 8025:8025
-            - 1025:1025
+            - 8026:8025
+            - 1026:1025
         networks:
             stacker-plugin:
 
@@ -81,11 +82,9 @@ services:
     #     networks:
     #         stacker-plugin:
 
-
 volumes:
     wordpress:
     mariadb:
-
 
 networks:
     stacker-plugin:
