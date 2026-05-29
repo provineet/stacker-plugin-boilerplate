@@ -62,7 +62,7 @@ final class Settings {
 	 * Default value for every setting.
 	 *
 	 * Also used as the registered option default, and merged over stored values
-	 * by {@see \stacker_get_setting()} so reads never return a missing key.
+	 * by {@see \stacker_plugin_get_setting()} so reads never return a missing key.
 	 *
 	 * @return array<string, mixed>
 	 */
