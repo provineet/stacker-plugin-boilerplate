@@ -8,8 +8,33 @@
 
 declare(strict_types=1);
 
+use STACKER_PLUGIN\SETTINGS\Settings;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
+}
+
+if ( ! function_exists( 'stacker_plugin_get_setting' ) ) {
+	/**
+	 * Reads a single value from the plugin's settings option.
+	 *
+	 * All settings live in one option ({@see Settings::OPTION_KEY}); the stored
+	 * array is merged over {@see Settings::defaults()} so a known key is never
+	 * missing — even before the settings page has been saved for the first time.
+	 *
+	 * @param string $key      Setting key to read.
+	 * @param mixed  $fallback Value to return when the key is unknown (i.e. not a
+	 *                         registered setting). Defaults to null.
+	 * @return mixed The setting value, or $fallback for an unrecognised key.
+	 */
+	function stacker_plugin_get_setting( string $key, mixed $fallback = null ): mixed {
+		$settings = wp_parse_args(
+			(array) get_option( Settings::OPTION_KEY, array() ),
+			Settings::defaults()
+		);
+
+		return array_key_exists( $key, $settings ) ? $settings[ $key ] : $fallback;
+	}
 }
 
 if ( ! function_exists( 'stacker_plugin_dd' ) ) {
