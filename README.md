@@ -62,6 +62,42 @@ for Mac/Windows. Point your editor's debug listener at port 9003 and set a
 path mapping from the project root to
 `/var/www/html/wp-content/plugins/stacker-boilerplate`.
 
+### Develop in a Dev Container (VS Code)
+
+`.devcontainer/` lets you open the project **inside** the running container
+(VS Code [Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers)
+extension + Docker). It **reuses the same `docker-compose.yaml`** — no second
+stack to maintain — and attaches the editor to the `wordpress` service, with the
+workspace rooted at `/var/www/html/wp-content/plugins/stacker-boilerplate`.
+
+1. Run the build tooling on the **host** first so `vendor/` and `node_modules/`
+   exist (they're shared into the container via the bind mount):
+
+   ```bash
+   composer install
+   npm install
+   ```
+
+2. In VS Code: **Reopen in Container** (Command Palette → _Dev Containers:
+   Reopen in Container_). The first open starts the stack and installs the
+   recommended PHP/JS extensions; later opens just attach and are fast.
+
+Notes:
+
+- **Build tooling stays on the host.** The container doesn't install Node or
+  Composer, so keep running `npm run start` / `composer …` on your machine —
+  this is what keeps reopening quick (no re-installing the ~1 GB `node_modules`
+  over the mount).
+- **Xdebug just works.** A small overlay (`.devcontainer/docker-compose.devcontainer.yaml`
+  → `xdebug.devcontainer.ini`) repoints `xdebug.client_host` to `localhost`
+  because the IDE runs _inside_ the container here. Pick the bundled **Listen
+  for XDebug** launch config and set a breakpoint. CLI tooling (phpcs/phpcbf,
+  the terminal) runs with `XDEBUG_MODE=off` so linters aren't tripped up by
+  Xdebug connection notices; to step-debug a CLI script, run it with an explicit
+  `XDEBUG_MODE=debug`.
+- **Don't run both at once.** A plain `docker compose up` and the Dev Container
+  share the same Compose project and host ports — use one or the other.
+
 ### Cross-platform notes
 
 The stack is designed to run unmodified on **macOS (Intel & Apple Silicon),
