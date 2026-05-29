@@ -99,6 +99,10 @@ final class Loader {
 	 * @return void
 	 */
 	private function bootstrap_plugin(): void {
+		// Register the settings option/REST schema everywhere — REST save
+		// requests are not is_admin(), so this must run unconditionally.
+		new SETTINGS\Settings();
+
 		if ( is_admin() ) {
 			new ADMIN\Admin();
 		} else {

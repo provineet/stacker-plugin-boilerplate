@@ -1,1 +1,27 @@
-.stacker-settings{max-width:720px}.stacker-settings__tabs{margin-bottom:1.5rem}.stacker-settings__panel{padding-top:1rem}.stacker-settings__panel .components-panel__row{display:block;margin-bottom:1.25rem}.stacker-media-field__preview{border:1px solid #dcdcde;border-radius:2px;display:block;height:48px;-o-object-fit:cover;object-fit:cover;width:48px}
+/*!******************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/assets/scss/settings.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************/
+.stacker-settings {
+  max-width: 720px;
+}
+.stacker-settings__tabs {
+  margin-bottom: 1.5rem;
+}
+.stacker-settings__panel {
+  padding-top: 1rem;
+}
+.stacker-settings__panel .components-panel__row {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.stacker-media-field__preview {
+  display: block;
+  width: 48px;
+  height: 48px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 1px solid #dcdcde;
+  border-radius: 2px;
+}
+
+/*# sourceMappingURL=settings.css.map*/
