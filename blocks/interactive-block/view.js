@@ -1,0 +1,1 @@
+import{getContext as t,store as e}from"@wordpress/interactivity";e("stacker/interactive-block",{state:{get isPositive(){return t().count>0}},actions:{increment(){t().count+=1},decrement(){t().count-=1},reset(){t().count=0}}});

@@ -6,18 +6,23 @@
  * @since 1.0
  */
 
+declare(strict_types=1);
+
 namespace STACKER_PLUGIN\ADMIN;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
- * Undocumented class
+ * Entry point for all admin-side functionality.
  */
-class Admin {
+final class Admin {
 
 	/**
-	 * Undocumented function
+	 * Constructor.
+	 *
+	 * @param Hooks $hooks Admin hooks handler.
 	 */
-	public function __construct() {
-		// registering admin hooks.
-		$hooks = new Hooks();
-	}
+	public function __construct( private readonly Hooks $hooks = new Hooks() ) {}
 }

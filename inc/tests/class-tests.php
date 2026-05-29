@@ -1,25 +1,29 @@
 <?php
 /**
- * Loader Class
+ * Tests class
  *
- * @package WordPress
- * @subpackage Bootflow
- * @since 1.1
+ * @package Stacker
+ * @since 1.0
  */
+
+declare(strict_types=1);
 
 namespace STACKER_PLUGIN\TESTS;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
 /**
- * Undocumented class
+ * Placeholder for runtime test helpers.
+ *
+ * NOTE: Unit/integration tests belong in a top-level `tests/` directory run by
+ * PHPUnit, not in autoloaded runtime code. This stub is kept only as a scaffold.
  */
-class Tests {
+final class Tests {
+
 	/**
-	 * Undocumented function
+	 * Constructor.
 	 */
-	public function __construct() {
-		echo 'TESTS INIT';
-	}
+	public function __construct() {}
 }

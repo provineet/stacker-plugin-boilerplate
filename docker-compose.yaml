@@ -1,5 +1,3 @@
-version: '3.1'
-
 services:
     wordpress:
         build:
@@ -13,6 +11,15 @@ services:
             WORDPRESS_DB_PASSWORD: dbpass
             WORDPRESS_DB_NAME: wordpress
             WORDPRESS_DEBUG: 1
+            WORDPRESS_CONFIG_EXTRA: |
+                define( 'WP_DEBUG_LOG', true );
+                define( 'WP_DEBUG_DISPLAY', false );
+        # Lets Xdebug reach the host IDE. REQUIRED on Linux/WSL2, where
+        # host.docker.internal is not resolvable by default. Harmless no-op on
+        # Docker Desktop for Mac/Windows (which already provide that hostname),
+        # so it is safe to leave enabled on every OS.
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
         volumes:
             - wordpress:/var/www/html
             - .:/var/www/html/wp-content/plugins/stacker-boilerplate
@@ -47,15 +54,32 @@ services:
             stacker-plugin:
 
 
-    mailcatcher:
-        image: dockage/mailcatcher
-        platform: linux/x86_64
+    # Catches all outgoing mail (PHP mail() is routed here via msmtp — see
+    # docker-configs/sendmail.ini). Mailpit ships native amd64 AND arm64 images,
+    # so it runs without emulation on Apple Silicon, Intel Mac, Windows, Linux
+    # and WSL2 alike. Web UI: http://localhost:8025  (SMTP on 1025).
+    mailpit:
+        image: axllent/mailpit
         restart: always
         ports:
-            - 1080:1080
+            - 8025:8025
             - 1025:1025
         networks:
             stacker-plugin:
+
+    # Prefer the original mailcatcher? It is amd64-only, so on Apple Silicon it
+    # runs under (slower) emulation and needs the platform pin below. If you
+    # enable this, disable the mailpit service above, change the SMTP --host in
+    # docker-configs/sendmail.ini back to "mailcatcher", and use the UI on :1080.
+    # mailcatcher:
+    #     image: dockage/mailcatcher
+    #     platform: linux/amd64
+    #     restart: always
+    #     ports:
+    #         - 1080:1080
+    #         - 1025:1025
+    #     networks:
+    #         stacker-plugin:
 
 
 volumes:
