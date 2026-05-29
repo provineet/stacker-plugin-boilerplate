@@ -1,1 +1,17 @@
-.wp-block-stacker-interactive-block{border:1px solid;border-radius:4px;padding:1rem}.wp-block-stacker-interactive-block__count{font-size:2rem;font-weight:700;margin:0 0 .5rem}.wp-block-stacker-interactive-block__controls{display:flex;gap:.5rem}
+/*!****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/blocks/interactive-block/style.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************/
+.wp-block-stacker-interactive-block {
+  padding: 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+}
+.wp-block-stacker-interactive-block__count {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.wp-block-stacker-interactive-block__controls {
+  display: flex;
+  gap: 0.5rem;
+}
