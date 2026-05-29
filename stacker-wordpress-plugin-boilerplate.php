@@ -118,11 +118,25 @@ if ( true === STACKER_PLUGIN_BLOCKS ) {
 	/**
 	 * Registers Blocks for our plugin.
 	 *
+	 * On WP 6.8+ the compiled `block.json` metadata is bulk-loaded from a single
+	 * generated manifest (`blocks/blocks-manifest.php`) for performance, avoiding
+	 * a filesystem read + JSON parse per block. We then register each block type.
+	 *
 	 * @return void
 	 */
 	function stacker_plugin_register_custom_blocks(): void {
+		$blocks_dir = STACKER_PLUGIN_PATH . 'blocks';
+
+		// Bulk-register metadata from the manifest (WordPress 6.8+).
+		if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
+			$manifest = $blocks_dir . '/blocks-manifest.php';
+			if ( is_readable( $manifest ) ) {
+				wp_register_block_metadata_collection( $blocks_dir, $manifest );
+			}
+		}
+
 		foreach ( \STACKER_PLUGIN\Enums\Block::cases() as $block ) {
-			register_block_type_from_metadata( STACKER_PLUGIN_PATH . 'blocks/' . $block->value );
+			register_block_type( $blocks_dir . '/' . $block->value );
 		}
 	}
 

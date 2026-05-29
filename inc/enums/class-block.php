@@ -22,6 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * registers it automatically.
  */
 enum Block: string {
-	case First  = 'first-block';
-	case Second = 'second-block';
+	case First       = 'first-block';
+	case Second      = 'second-block';
+	case Dynamic     = 'dynamic-block';
+	case Interactive = 'interactive-block';
 }
