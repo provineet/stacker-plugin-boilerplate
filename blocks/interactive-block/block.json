@@ -1,12 +1,12 @@
 {
   "apiVersion": 3,
-  "name": "stacker/interactive-block",
+  "name": "stacker-block/interactive-block",
   "title": "Interactive Example Block",
   "description": "Front-end interactivity (a live counter) powered by the WordPress Interactivity API.",
   "icon": "controls-play",
   "category": "stacker-boilerplate-category",
   "keywords": [
-    "stacker",
+    "stacker-block",
     "interactivity",
     "counter"
   ],

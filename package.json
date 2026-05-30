@@ -50,6 +50,12 @@
 		"*.scss": "npx stylelint --fix",
 		"*.php": "composer run phpcs"
 	},
+	"overrides": {
+		"glob": "$glob",
+		"uuid": "^11.1.0",
+		"source-map-loader": "^5.0.0",
+		"webpack-dev-server": "^5.2.4"
+	},
 	"devDependencies": {
 		"@wordpress/eslint-plugin": "^25.3.0",
 		"@wordpress/prettier-config": "^4.47.0",
@@ -58,7 +64,7 @@
 		"browser-sync": "^3.0.4",
 		"concurrently": "^10.0.0",
 		"cross-env": "^10.1.0",
-		"glob": "^10.3.10",
+		"glob": "^13.0.6",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.0.5",
 		"prettier": "npm:wp-prettier@^3.0.3",

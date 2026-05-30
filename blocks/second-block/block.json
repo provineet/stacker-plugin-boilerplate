@@ -1,6 +1,6 @@
 {
   "apiVersion": 3,
-  "name": "stacker/second-block",
+  "name": "stacker-block/second-block",
   "title": "Second Example Block",
   "description": "Second Block of our Stacker Plugin Boilerplate.",
   "icon": "smiley",
@@ -11,7 +11,7 @@
     "queryId"
   ],
   "keywords": [
-    "stacker",
+    "stacker-block",
     "para"
   ],
   "textdomain": "stacker-plugin-boilerplate",

@@ -3,13 +3,13 @@
 return array(
 	'dynamic-block' => array(
 		'apiVersion' => 3,
-		'name' => 'stacker/dynamic-block',
+		'name' => 'stacker-block/dynamic-block',
 		'title' => 'Dynamic Example Block',
 		'description' => 'A server-rendered (dynamic) block. Its markup is produced by render.php on every request, so it always reflects live data.',
 		'icon' => 'update',
 		'category' => 'stacker-boilerplate-category',
 		'keywords' => array(
-			'stacker',
+			'stacker-block',
 			'dynamic',
 			'server'
 		),
@@ -30,7 +30,7 @@ return array(
 	),
 	'first-block' => array(
 		'apiVersion' => 3,
-		'name' => 'stacker/first-block',
+		'name' => 'stacker-block/first-block',
 		'title' => 'First Example Block',
 		'description' => 'First Block of our Stacker Plugin Boilerplate.',
 		'icon' => 'format-status',
@@ -41,7 +41,7 @@ return array(
 			'queryId'
 		),
 		'keywords' => array(
-			'stacker',
+			'stacker-block',
 			'para'
 		),
 		'textdomain' => 'stacker-plugin-boilerplate',
@@ -51,13 +51,13 @@ return array(
 	),
 	'interactive-block' => array(
 		'apiVersion' => 3,
-		'name' => 'stacker/interactive-block',
+		'name' => 'stacker-block/interactive-block',
 		'title' => 'Interactive Example Block',
 		'description' => 'Front-end interactivity (a live counter) powered by the WordPress Interactivity API.',
 		'icon' => 'controls-play',
 		'category' => 'stacker-boilerplate-category',
 		'keywords' => array(
-			'stacker',
+			'stacker-block',
 			'interactivity',
 			'counter'
 		),
@@ -79,7 +79,7 @@ return array(
 	),
 	'second-block' => array(
 		'apiVersion' => 3,
-		'name' => 'stacker/second-block',
+		'name' => 'stacker-block/second-block',
 		'title' => 'Second Example Block',
 		'description' => 'Second Block of our Stacker Plugin Boilerplate.',
 		'icon' => 'smiley',
@@ -90,7 +90,7 @@ return array(
 			'queryId'
 		),
 		'keywords' => array(
-			'stacker',
+			'stacker-block',
 			'para'
 		),
 		'textdomain' => 'stacker-plugin-boilerplate',

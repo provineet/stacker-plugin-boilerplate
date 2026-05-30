@@ -32,7 +32,7 @@ $stacker_plugin_count = (int) wp_count_posts()->publish;
 					'%1$s: %2$s post',
 					'%1$s: %2$s posts',
 					$stacker_plugin_count,
-					'stacker-boilerplate'
+					'stacker-plugin-boilerplate'
 				),
 				$stacker_plugin_label,
 				number_format_i18n( $stacker_plugin_count )

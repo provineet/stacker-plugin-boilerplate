@@ -1,6 +1,6 @@
 {
   "apiVersion": 3,
-  "name": "stacker/first-block",
+  "name": "stacker-block/first-block",
   "title": "First Example Block",
   "description": "First Block of our Stacker Plugin Boilerplate.",
   "icon": "format-status",
@@ -11,7 +11,7 @@
     "queryId"
   ],
   "keywords": [
-    "stacker",
+    "stacker-block",
     "para"
   ],
   "textdomain": "stacker-plugin-boilerplate",
