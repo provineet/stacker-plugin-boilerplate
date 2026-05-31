@@ -4,7 +4,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Stacker Boilerplate Plugin
- * Plugin URI:        https://blogohblog.com
+ * Plugin URI:        https://blogohblog.com/stacker-boilerplate-plugin
  * Description:       A modern WordPress Plugin Development boilerplate for your next awesome project.
  * Version:           1.0.0
  * Requires at least: 6.0
